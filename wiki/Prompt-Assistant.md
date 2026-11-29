@@ -10,6 +10,8 @@ The **Enhance** button above the prompt box opens a chat window. Applying an ans
 - **Edit current prompt** ticked, with text: applies your text as a change, for example "make it a rainy night". Anything the change does not mention stays as it was, and a tag you ask to remove stays removed.
 - **Edit current prompt** unticked: writes a new prompt from your description.
 
+**Genericise** sits beside **Options** on image modes (and on individual Enhance answer cards) to strip character names, traits and outfits while keeping the scene, pose, expression, lighting, camera framing, art style, artists and `Text:` lettering intact, so you can swap **Precise Reference** characters without rewriting the prompt each time. Type an optional note in the message box before clicking **Genericise** if you want to keep a specific detail (such as glasses). Applying a genericised prompt preserves your active **Precise Reference** images.
+
 **Options** under the message box holds **Copy existing prompt** (which pastes your current prompt into the box), and for image models a **Length** (Short, Medium or Detailed) and **Include artists**.
 
 **Use memory notes** (Enhance and Enhance for V5, under **Options** when saved characters have memory) is ticked each time the chat opens. Untick it when a composition keeps failing: that rewrite sends no memory notes and learns nothing, so it works from your text and the saved looks alone. Character memory works with both external providers and natural-language bundled local models (using tighter context budgets and review-before-save for learned facts on bundled models). On external providers, facts a rewrite learns are saved to memory when you apply it.
