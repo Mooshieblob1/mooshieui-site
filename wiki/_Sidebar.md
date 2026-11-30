@@ -31,6 +31,7 @@
 
 - [[Models and the Model Hub]]
 - [[Gallery and Metadata]]
+- [[Image Tagger]]
 
 **Deployment**
 

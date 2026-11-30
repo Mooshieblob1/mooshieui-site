@@ -30,6 +30,7 @@ MooshieUI is a beginner-friendly interface for image, video, music and 3D genera
 - [[Image Comparison]] - A/B viewer with slider, fade, difference and side-by-side modes
 - [[Models and the Model Hub]] - smart model detection, CivitAI/HuggingFace browser, model manager
 - [[Gallery and Metadata]] - image/video saving, PNG/JXL/WebP and NovelAI metadata, drag-drop remix
+- [[Image Tagger]] - dedicated Tagger tab with WD v3, PixAI v0.9/v1.0, Animetimm, Camie v2, OppaiOracle, Kaloscope 3.0 and batch export
 - [[Server, LAN and Multi-User]] - hosting MooshieUI for phones and other machines, roles and auth
 - [[Settings and Accessibility]] - categorized Settings, themes, notifications, retention, 12 languages and accessibility
 - [[AI Assistants and MCP]] - let Claude, Cursor and other assistants generate through the opt-in MCP server

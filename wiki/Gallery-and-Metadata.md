@@ -137,4 +137,4 @@ Drag or paste a previously generated image into MooshieUI to read its embedded s
 
 Imports normally adopt the image's aspect ratio at your current resolution rather than replacing the pixel dimensions. Inpainting aligns the canvas to the image, a direct drop onto Dimensions explicitly requests its size, and resolution locking changes the import behavior. See [[Generation Basics]].
 
-This pairs well with image interrogation (see [[Prompting Guide]]) when you want to recover a prompt from an image that has no embedded metadata.
+This pairs well with image interrogation and the dedicated [[Image Tagger]] tab (see [[Prompting Guide]] and **Open in Tagger** in gallery/lightbox menus) when you want to recover tags from an image that has no embedded metadata.
