@@ -38,6 +38,10 @@ For a paused ComfyUI Text to Image run, **Paint a correction** opens its preview
 The **Outpaint** generation mode extends an image beyond its original borders without manually resizing or masking on the canvas:
 
 - Load a source image directly or click **Send to outpaint** from the gallery.
-- Set pixel padding on any combination of **Top**, **Bottom**, **Left**, and **Right**, or use the quick presets (**Sides**, **Top/Bot**, **All +256**, **Reset**).
+- Set pixel padding on any combination of **Top**, **Bottom**, **Left**, and **Right**, use the quick presets (**Sides**, **Top/Bot**, **All +256**, **Reset**), or use **Target ratio / size** (aspect chips or independent `W x H` inputs plus **Apply**) to calculate distortion-free padding for a target aspect or resolution (for example `3440 x 1440`).
 - Adjust **Feather width** to control how smoothly new pixels blend across the padded boundary, while watching the expanded frame in the live preview.
 - Works across ComfyUI image models (using `ImagePadForOutpaint` and appropriate inpaint/latent mask conditioning) and NovelAI models.
+- On NovelAI models:
+  - NovelAI caps requests by pixel area at 3 MP (`3,145,728` px, max side 4096, multiples of 64), allowing wide ratios such as `2688x1152` natively. Expanded canvases are uniformly scaled without distorting the source image, shown under the preview as `NAI: WxH`, and blended back onto the full canvas when **Keep the area outside the mask** is enabled.
+  - Tick **Max resolution (~3 MP)** to outpaint at the highest allowed 64px-grid NovelAI resolution under 3 MP for your padded aspect ratio (`3440x1440` -> `2688x1152`, `16:9` -> `2304x1280`, `1:1` -> `1728x1728`).
+  - Click **Outpaint + 2x Upscale** to run outpainting and NovelAI's 2x upscaler in one step (`~gen + upscale Anlas`, such as `~77 + 4 Anlas` for `2688x1152` -> `5376x2304`). Requests estimated above 70 Anlas prompt an **Are you sure?** confirmation dialog before spending Anlas.

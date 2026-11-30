@@ -6,9 +6,9 @@ MooshieUI's Prompt Assistant writes, edits and polishes prompts using a local ll
 
 The **Enhance** button above the prompt box opens a chat window. Applying an answer closes it, and pressing **Enhance** again reopens the same conversation. Long chats show the newest 12 exchanges, with **Show earlier messages** to load the rest. With a NovelAI V5 model the button reads **Enhance for V5** (see [[NovelAI Backend]]), and in Video it reads **Enhance for H3** (see [[Video Generation]]). All three work the same way:
 
-- **Edit current prompt** ticked, box empty: rewrites and improves your current prompt.
-- **Edit current prompt** ticked, with text: applies your text as a change, for example "make it a rainy night". Anything the change does not mention stays as it was, and a tag you ask to remove stays removed.
-- **Edit current prompt** unticked: writes a new prompt from your description.
+- **Include current prompt** ticked, box empty (image/H3): rewrites and polishes your current prompt. It resets after sending and turns back on automatically if you hand-edit the prompt boxes after applying an answer.
+- **Include current prompt** ticked, with text: attaches your live prompt boxes to the next message as an authoritative edit target, for example "make it a rainy night". Anything the change does not mention stays as it was, and a tag you ask to remove stays removed.
+- **Include current prompt** unticked: revises the newest chat answer on follow-up feedback, uses your live prompt boxes as loose context if you ask about or clearly tweak them, and writes a fresh prompt when you ask for an unrelated new scene.
 
 **Genericise** sits beside **Options** on image modes (and on individual Enhance answer cards) to strip character names, traits and outfits while keeping the scene, pose, expression, lighting, camera framing, art style, artists and `Text:` lettering intact, so you can swap **Precise Reference** characters without rewriting the prompt each time. Type an optional note in the message box before clicking **Genericise** if you want to keep a specific detail (such as glasses). Applying a genericised prompt preserves your active **Precise Reference** images.
 
@@ -20,12 +20,12 @@ The **Enhance** button above the prompt box opens a chat window. Applying an ans
 
 Nothing changes until you choose. Each answer arrives in the chat and you can ask follow-up questions or give feedback before applying it. When an answer is ready, the action buttons appear:
 
-- **Replace** swaps your prompt for the new one.
+- **Replace** swaps your prompt for the new one (and clears unrelated saved-character **Precise References** on NovelAI).
 - **Append** adds it after your current prompt (not offered for H3).
 - **Apply** applies the answer directly.
-- **Review** opens the side-by-side review for V5 rewrites, where you can pick individual fields before applying.
+- **Review** opens the side-by-side review for V5 rewrites, where you can pick individual fields before applying (and swap/remove unrelated saved-character **Precise References** unless running **Genericise** or **Isolate outfits**).
 
-**Undo** next to the Enhance button reverses the last apply. Pressing **Stop** while an answer is generating cancels it. You can also click **Edit character** in the Enhance chat window to switch to **Edit Character with AI** (modifying a saved character card with **Attach card picture**, Undo-backed **Update character**, or **Save as variant** without touching your scene prompts), and click **Scene Enhance** to switch back.
+**Undo** next to the Enhance button reverses the last apply (including restored or newly attached **Precise References**). Pressing **Stop** while an answer is generating cancels it. You can also click **Edit character** in the Enhance chat window to switch to **Edit Character with AI** (modifying a saved character card with **Attach card picture**, Undo-backed **Update character**, or **Save as variant** without touching your scene prompts), and click **Scene Enhance** to switch back.
 
 For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance writes full sentences instead of danbooru-style tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
 
