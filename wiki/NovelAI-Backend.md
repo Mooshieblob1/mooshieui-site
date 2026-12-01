@@ -105,11 +105,19 @@ NovelAI runs one image request per account at a time. In v2.3.36 and later Moosh
 
 ## Local post-processing
 
-Upscaling runs on your own machine after NovelAI returns the image, so it costs no Anlas. Pick a local checkpoint in the **Local post-processing** panel. Faces have their own panel now, see Face detailer below. Anima at denoise 0.15 to 0.2 works well as a refiner. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. See [[Upscaling and Face Fix]].
+Upscaling runs on your own machine after NovelAI returns the image, so it costs no Anlas. Turn on **Local post-processing** in the NovelAI panel and pick a local **Checkpoint** when refining with nonzero denoise or running local face fixing. **SeedVR2** restoration and pure pixel upscales (`denoise = 0.00`) with no local face pass are checkpoint-free and run with no local model selected. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. Real PNG alpha channels (**Transparent BG** on V5) are preserved across both checkpoint-free upscales and ComfyUI refiner passes. See [[Upscaling and Face Fix]].
 
-If the upscaler set in the Refiner is a recommended model that is not installed, it is downloaded automatically before the generation starts. A non-recommended upscaler that is missing stops the generation with a message naming the file. If the local pass is skipped or fails, a **Local refine skipped** or **Local refine failed** notification in the notification bell says why; the original NovelAI image is saved as-is. When a Krea 2 model is selected as the local refine checkpoint, the pass uses Krea 2's own sampling: CFG 1, euler / simple for Turbo; CFG 4, er_sde / sgm_uniform for Raw.
+When using a local checkpoint, additional options appear under **Local post-processing**:
 
-The **Refine** button on the live preview follows the same split. With a NovelAI model selected and a key saved it opens NovelAI's **Enhance** instead of the local chain, because a paid img2img pass at a larger canvas is a different operation with its own controls. With no key it falls back to the local chain, and if no local checkpoint is picked here it says so rather than failing on a missing model. The missing-upscaler check also runs when Refine triggers a local pass.
+- **Custom refiner sampling**: overrides the model-derived Sampler, Scheduler, and CFG used by the refiner.
+- **Refiner prompt**: sends the translated **Scene prompt (translated)**, **Quality tags only** (recommended for cross-style Anima/SDXL refiners), or **Custom** positive and negative prompts in ComfyUI syntax.
+- **Refiner LoRAs**: attaches LoRAs exclusively to the local ComfyUI refiner pass.
+- **Pass order**: chooses between **Local refine -> NovelAI faces** and **NovelAI faces -> Local refine** when both are active, plus **Save pre-face-detail image** to keep a pre-face copy in the gallery.
+- **Batch support**: when `batch_size > 1`, each generated image in the batch runs through the local refine and face stages in order.
+
+If the upscaler set in the Refiner is a recommended model that is not installed, it is downloaded automatically before generation starts. A non-recommended upscaler that is missing stops generation with a message naming the file. If the local pass is skipped or fails, a **Local refine skipped** or **Local refine failed** notification in the notification bell says why, and the original NovelAI image is kept. When a Krea 2 model is selected as the local refine checkpoint, the pass uses Krea 2 sampling: CFG 1, euler / simple for Turbo; CFG 4, er_sde / sgm_uniform for Raw.
+
+On the live preview hover bar, clicking **Enhance** (or **Local Refine** when no API key is configured) opens the image action modal. Switching to the **Local Refine** tab runs a local upscale/refine pass on demand without spending Anlas.
 
 ## Face detailer
 
@@ -117,30 +125,28 @@ In NovelAI mode the Face Fix panel is replaced by **NovelAI Face Detailer**, its
 
 **Detailer Engine** picks who repaints each face:
 
-- **NovelAI (matches style)** sends each face crop back to the same NovelAI model that drew the image, as img2img at low strength, then blends it back with a soft edge. The face keeps the style of the picture.
-- **Local checkpoint** uses the checkpoint from the Local post-processing panel. Always free, but it paints faces in its own style.
+- **NovelAI (matches style)** sends each face crop back to the same NovelAI model that drew the image, then blends it back smoothly into the original canvas.
+- **Local checkpoint** uses the checkpoint from the Local post-processing panel (always free, painting faces in the local checkpoint's style).
 
-On the NovelAI engine each face is a separate request. **Anlas Policy** controls its step limit: **Fit Opus size/step limits** keeps crops within 1 MP and caps steps at 28; **Allow paid crops** keeps the requested face steps. Crops use **Guide Size**, capped within 1024×1024 under either policy. Fitting the window is only covered when your account/model has an available free allowance. A plan without that allowance, or an exhausted V5 allowance, still incurs Anlas charges, and the panel warns you.
+On the NovelAI engine each face is a separate request. **Anlas Policy** controls its step limit: **Fit Opus size/step limits** keeps crops within 1 MP and caps steps at 28; **Allow paid crops** keeps the requested face steps. Crops use **Guide Size**, capped within 1024x1024 under either policy. Fitting the window is only covered when your account/model has an available free allowance. A plan without that allowance, or an exhausted V5 allowance, still incurs Anlas charges, and the panel warns you.
 
-**Face Prompt** controls what each crop is conditioned on. **Auto** merges identity tags from your prompt with tags read off the crop by the tagger (the interrogator's model; without it auto falls back to prompt identity only). **Generic** uses quality tags only, and **Custom** uses your own text. The full prompt is never sent with a crop, so scene and pose tags cannot bleed into a face. On the local engine auto uses prompt identity only, since the tagger does not run there.
+Key controls in **NovelAI Face Detailer**:
 
-**Steps** in the face detailer follows the main Steps setting. Changing the detailer slider gives it a separate value until you next change the main Steps setting. The free-window policy still caps crop requests where needed. New settings start with **Confidence** at 0.4 and **Strength** at 0.5.
+- **Use segmentation mask**: composites repainted faces using the YOLO segmentation mask (with a soft ellipse fallback on bbox detectors) instead of a square feather box.
+- **Match crop color**: aligns the repainted face crop's RGB mean and standard deviation to the original border ring before blending.
+- **Skip large faces**: skips faces whose unpadded box covers at least the selected fraction of the image's short side (`Off` to `60%`) so sharp close-up portraits are left untouched.
+- **Face Prompt**: **Auto** merges identity tags from the matching character prompt (or scene prompt) with tags read off the crop by any installed local tagger model (with a compact status and one-click **Download** button right in the panel), **Generic** uses quality tags only, and **Custom** uses your own text. Multi-character scenes without **Custom** positions assign characters to detected faces via Hungarian matching and merge that character's undesired content into the crop negative prompt.
+- **Repaint mode**: **img2img (crop)** repaints the padded face crop normally; **Masked inpaint** sends an 8x8 latent-quantized binary face mask to NovelAI's inpainting endpoint (automatically falling back to `img2img` on V5 Curated while it uses V4.5 Curated for inpainting).
+- **Face effort** and **Disable Variety+ on crops**: toggle **High** vs **Medium** effort on supported models and keep Variety+ off on face crops for stable eyes and mouths.
+- **Keep character reference**: keeps active Character Precise References on face crops (costume/style-only refs and vibes are always stripped).
 
-Each face pass streams its own preview and step progress. A notification explains skipped, failed or partially completed passes, including no detected faces, batches with more than one image, and V5 transparent backgrounds. Successful crops remain in a partially completed result.
-
-Composited face-detail results retain the original NovelAI PNG text metadata as well as their post-processing information. Importing a V5 image ignores its placeholder zero for undesired content strength; older models can still restore a real zero.
+**Steps** in the face detailer follows the main Steps setting. Changing the detailer slider gives it a separate value until you next change the main Steps setting. New settings start with **Confidence** at 0.4 and **Strength** at 0.5. Results stream crop previews and step progress, splice original NovelAI PNG text chunks plus post-processing metadata back in, and keep completed faces in partial results if a later crop fails.
 
 ### Refiner order and oversized faces
 
-This behavior requires **v2.3.2 or later**.
+With the local refiner enabled, the default order is **Local refine -> NovelAI faces** (switchable via **Pass order** to **NovelAI faces -> Local refine**). The refiner releases its GPU worker before YOLO detection and NovelAI face requests run, and saves a pre-face copy if **Save pre-face-detail image** is enabled.
 
-With the local refiner enabled, the order is **NovelAI generation → local refiner/upscale → NovelAI face detailing → final image**. Detection uses the refined image at its actual dimensions. The refiner reports progress and previews under the same generation, and releases its GPU worker before the NovelAI face requests. If face detailing fails, the refined image is retained; if the local refiner fails, the face pass can still use the original NovelAI image.
-
-Each detected face uses **one crop request**. Crops wider or taller than 1024 px are downscaled to fit within **1024×1024**, repainted, then resized back and blended into the original face area. The final image keeps its original dimensions. Aspect ratio is maintained subject to NovelAI’s 64 px request grid.
-
-**Guide Size** still controls the working resolution, including enlarging small faces. The 1024×1024 ceiling applies even to imported settings above 1024 and to **Allow paid crops**. There is no tiled face pass. Close-up faces are still processed when the detailer is enabled; turn it off when the original face already looks good.
-
-**Each face is a separate NovelAI request**, consuming model allowance or Anlas. The base generation estimate excludes these detector-dependent requests. The Opus size/step policy caps each request at 1 MP and 28 steps, but coverage still depends on your plan and remaining allowance. Completed faces remain in a partial result if a later request fails. The existing single-image and transparent-background limits remain.
+Each detected face uses **one crop request**. Crops wider or taller than 1024 px are downscaled to fit within **1024x1024**, repainted, then resized back and blended into the original face area. The final image keeps its original dimensions. Aspect ratio is maintained subject to NovelAI's 64 px request grid. **Guide Size** controls the working resolution up to 1024x1024.
 
 ## Director Tools
 
@@ -163,11 +169,11 @@ Results arrive in the session grid and the gallery like any other generation. Ct
 
 ## Enhance, Upscale and Variations
 
-Three NovelAI passes over an image you already have, sharing one modal with a tab each: **Enhance**, **Upscale 2x** and **Variations**. None of them is the local upscaler, and none is the prompt **Enhance for V5** below.
+Five post-process passes over an image you already have share one modal in NovelAI mode: three paid NovelAI passes (**Enhance**, **Upscale 2x**, and **Variations**) plus two on-demand local/face passes (**Local Refine** and **Detail Faces**). None of these is the prompt **Enhance for V5** below.
 
-Open the modal from the lightbox toolbar, from the hover buttons on a gallery tile, or by right-clicking a gallery image. All three get their own button, in the same order everywhere, because they cost very different amounts and the cheap one should not sit behind the expensive one. They only appear while a NovelAI model is selected and a key is saved, and never on a video.
+Open the modal from the preview hover buttons, the lightbox toolbar, batch variation tiles, gallery card hover buttons, or the right-click context menu. **Local Refine** and **Detail Faces** remain available in NovelAI mode even without a saved API key (when running checkpoint-free local passes or with a local checkpoint).
 
-Results arrive in the session grid and the gallery like any other generation. Started from the lightbox, the result takes over the lightbox rather than landing silently behind it. Escape closes the modal, and Ctrl+Enter submits from whichever modal is on top.
+Results arrive in the session grid and the gallery like any other generation. Started from the lightbox, the result takes over the lightbox rather than landing silently behind it. Escape closes the modal, and Ctrl+Enter submits from whichever tab is open.
 
 ### Enhance
 
@@ -191,7 +197,15 @@ Redraws the image several times at the same size, using the prompt in the genera
 
 **Variations** is how many to make, 1 to 8, with 4 as the default. Every one is charged in full. **Variety** is how far each may stray from the source, from 0.10 to 0.90, with 0.40 as the default.
 
-A finished set opens in the lightbox as a grid rather than as one image. The toolbar toggles between **Show all variations** and **Show one image**, and any tile can be opened on its own or fed straight back into one of the three passes. The grouping is session state and is never written to disk, so a batch reopened after a restart is a plain set of gallery images again.
+A finished set opens in the lightbox as a grid rather than as one image. The toolbar toggles between **Show all variations** and **Show one image**, and any tile can be opened on its own or fed straight back into one of the modal passes. The grouping is session state and is never written to disk, so a batch reopened after a restart is a plain set of gallery images again.
+
+### Local Refine
+
+Runs your local ComfyUI upscaler / refiner settings over the selected image on demand with no NovelAI Anlas cost. Adjust method (**Model**, **Algorithmic**, or **SeedVR2**), scale, and denoise directly in the tab; **SeedVR2** and `0.00` denoise passes run without a local checkpoint.
+
+### Detail Faces
+
+Runs your configured face detailer pass over an existing image on demand (using either the **NovelAI** engine or your **Local checkpoint**, switching **Repaint mode** and **Strength** directly in the tab) and preserves the image's own saved prompt metadata when available.
 
 ## Enhance for V5
 

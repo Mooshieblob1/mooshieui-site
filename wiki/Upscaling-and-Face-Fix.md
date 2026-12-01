@@ -43,7 +43,7 @@ These are custom nodes (`MooshieSoftGuidance`, `MooshieSmartGuidance`) installed
 
 ### Upscale sampler controls
 
-- **Denoise** - 0 to 1 (lower preserves more of the original).
+- **Denoise** - 0 to 1 (lower preserves more of the original; `0.00` performs a pure pixel upscale without running a diffusion sampler or loading a base checkpoint).
 - **Steps** - 1 to 50.
 
 ### One-click upscale
