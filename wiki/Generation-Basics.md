@@ -26,7 +26,7 @@ On desktop the Generate page is split into rounded cards: a left panel, a right 
 - **Resizing**: drag the gap between two cards to resize them. The small button in the middle of each gap hides or shows that side.
 - **Preview**: the preview takes the shape of the image or video it shows (or of the size you set, before there is one) and fills the free space.
 - **Bottom drawer**: the button at the right of the drawer's tab row collapses it to just the tab row. Click any tab to open it again. Image modes and Video each keep their own drawer height and collapsed state.
-- **Generate footer**: pinned under the left panel. It shows the Anlas row when a NovelAI model is selected, a batch stepper (1 to 8, the same value as **Batch size**), a Stop button while generating (click skips the current image, right-click cancels all), and the Generate button with the estimated Anlas cost inside it.
+- **Generate footer**: pinned under the left panel. It shows the Anlas row when a NovelAI model is selected, a compact **Target GPU** picker (**Auto (Local)** by default) when at least one remote or on-demand GPU worker is enabled in **Settings > GPU Workers**, a batch stepper (1 to 8, the same value as **Batch size**), a Stop button while generating (click skips the current image, right-click cancels all), and the Generate button with the estimated Anlas cost inside it.
 
 ## Settings tabs
 

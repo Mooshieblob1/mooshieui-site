@@ -71,6 +71,14 @@ In Music, **Enhance style** and **Generate lyrics** use the configured assistant
 - **Danbooru grounding & Online Danbooru character & tag lookup**: Enhance and character chat match canonical character tags, copyrights/series, artists, and general tags offline from MooshieUI's baked-in Danbooru corpus. Turning on **Online Danbooru character & tag lookup** under **Settings > Prompt Assistant** lets MooshieUI query Danbooru's read-only tag, wiki, and related-tag endpoints for unknown proper names on demand (never sending your prompts) and caches results in a local SQLite database for 30 days.
 - An idle watchdog stops the server automatically when it has not been used for a while, freeing memory.
 
+## Easy AI Setup
+
+Click **Easy AI Setup** (under **Settings > Prompt Assistant** or when prompted on first use) to open **Set up Prompt Assistant** with three paths:
+
+- **Use an AI subscription you already pay for**: sign in with ChatGPT, **SuperGrok (xAI)**, or **Google AI** without per-token API billing.
+- **Easy Cloud AI (OpenRouter)**: one-click **Sign in with OpenRouter** in your browser (or **Paste an API key instead**), with live status/credit balance checks and curated **Model preset** cards (**Free Starter**, **Everyday / Best Value**, and **Best Quality**), plus **Advanced / Custom model** controls when you want a specific model ID. When OpenRouter returns HTTP 402 (insufficient credits) or HTTP 429 (rate limit), AI Settings, Enhance, Describe Image, and Comic Runner offer inline **Add credits**, **Switch preset**, and **Switch to Local model** actions.
+- **Run privately on my PC (Local)**: downloads a local GGUF model directly to your machine with no account required.
+
 ## External LLM endpoint
 
 If you'd rather not use the bundled local model, turn on **External LLM endpoint** in Settings and pick a **Provider**:

@@ -113,7 +113,9 @@ In Settings -> Shortcuts, click any shortcut to bind a new key combination (pres
 
 ## GPU Workers
 
-Shows each detected GPU with its VRAM, utilization, temperature, power draw and the worker assigned to it, refreshed every 5 seconds. Under **GPU worker config**, **Auto-detect** proposes one worker per GPU, and each worker has a GPU, port, label, VRAM mode and an on/off switch. With no workers configured, MooshieUI runs in single-worker mode.
+Shows each detected GPU (and any enabled remote worker via its `/system_stats` endpoint) with its VRAM, utilization, temperature, power draw and assigned worker, refreshed every 5 seconds. Under **GPU worker config**, **Auto-detect** proposes one worker per local GPU, and each local worker has a GPU, port, label, VRAM mode and an **On** switch. With no workers configured, MooshieUI runs in single-worker mode.
+
+Click **Add Remote** to register an external ComfyUI instance or lazy-wake proxy alongside local GPUs, setting a **Label**, validated **Remote URL**, **On-demand** toggle (checked by default for remote workers so automatic local jobs never route to or wake it), and **On** toggle. Click **Test** to probe `/system_stats` and check the reported device name and VRAM without waking on-demand backends on `POST /prompt` or uploads. When at least one remote or on-demand worker is enabled, the Generate panel shows a **Target GPU** selector defaulting to **Auto (Local)** so you choose per generation when to route prompts, uploads, history, outputs and model/node listings to that remote worker (failing with an error instead of falling back locally if the targeted worker is offline).
 
 ## Paths (admin)
 
