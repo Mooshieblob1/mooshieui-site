@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-01",
+  "openrouter": {
+    "free": {
+      "primary_model": "google/gemma-4-31b-it:free",
+      "fallback_models": [
+        "google/gemma-4-26b-a4b-it:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "particle-ai/particle-1:free"
+      ],
+      "supports_vision": true,
+      "supports_reasoning": false,
+      "note": "$0, no credit card needed. Shared free-tier rate limits apply."
+    },
+    "balanced": {
+      "primary_model": "deepseek/deepseek-v4.1-flash",
+      "fallback_models": [
+        "openai/gpt-6-luna",
+        "google/gemini-3.5-flash-lite",
+        "x-ai/grok-4.3"
+      ],
+      "supports_vision": true,
+      "supports_reasoning": true,
+      "note": "Fast, low-cost vision and reasoning. ~$5 lasts months for typical use."
+    },
+    "quality": {
+      "primary_model": "anthropic/claude-sonnet-5.5",
+      "fallback_models": [
+        "x-ai/grok-4.7",
+        "google/gemini-4-neon",
+        "openai/gpt-6.2-sol"
+      ],
+      "supports_vision": true,
+      "supports_reasoning": true,
+      "note": "Frontier vision and reasoning for heavy Comic Runner scripts and character chat."
+    }
+  }
+}
