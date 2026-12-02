@@ -4,7 +4,7 @@
 
 A design spec was supplied for an unrelated product ("Mindloop," an AI-newsletter platform) built with Svelte + Tailwind + shadcn/ui + Framer Motion, a pure-black/white monochrome palette, Inter + Instrument Serif typography, a `.liquid-glass` CSS treatment, a `fadeUp(delay)` scroll-reveal animation pattern, and newsletter-specific page sections (email subscribe hero, ChatGPT/Perplexity/Google comparison, video-backed CTA).
 
-MooshieUI is an existing, mature marketing site for a ComfyUI desktop/browser app, built with SvelteKit 2 + Svelte 5, a hand-rolled CSS custom-property design-token system (`src/lib/styles/*.css`), and a runtime "Tweaks" theme switcher (`src/lib/theme.js`, `src/lib/components/Tweaks.svelte`) that lets visitors toggle between palette/accent/backdrop/corner-radius/font variants.
+MooshieUI is an existing, established marketing site for a ComfyUI desktop/browser app, built with SvelteKit 2 + Svelte 5, a hand-rolled CSS custom-property design-token system (`src/lib/styles/*.css`), and a runtime "Tweaks" theme switcher (`src/lib/theme.js`, `src/lib/components/Tweaks.svelte`) that lets visitors toggle between palette/accent/backdrop/corner-radius/font variants.
 
 This spec resolves the conflict between the pasted design system and the real site: it keeps MooshieUI's actual content, structure, and dark-charcoal/Mooshie-Yellow brand identity, and borrows only the *effects* layer from the pasted spec (liquid-glass styling, Inter/Instrument-Serif typography, and the fade-up scroll animation pattern).
 

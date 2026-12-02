@@ -26,7 +26,7 @@
 			width: 1500,
 			height: 940,
 			isPhone: false,
-			alt: 'MooshieUI workspace in NovelAI V5 Full mode with multi-character prompts, Precise Reference character sheets for Hana and Ren, Anlas budgeting, and live preview.',
+			alt: 'MooshieUI workspace in NovelAI V5 mode with multi-character prompts, Precise Reference character sheets for Hana and Ren, Anlas budgeting, and live preview.',
 			caption:
 				'Multi-character prompts, Precise Reference character sheets, live Anlas estimates, and unified preview controls inside the main workspace.',
 			href: `${base}/wiki/novelai-backend`,

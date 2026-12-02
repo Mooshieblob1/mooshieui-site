@@ -101,7 +101,7 @@ Below the positive and the negative prompt box is an **Add Prompt Block** button
 
 This exists mainly for split-encoder models (Anima and other Qwen-based checkpoints) where the text encoder reads your formatting literally. To keep those prompts clean:
 
-- **CLIP models (`sd15`, `sdxl`, `illustrious`, `pony`, `mugen`)** keep `BREAK` boundaries, split positive and negative chunks into separate `CLIPTextEncode` nodes chained via ComfyUI's `ConditioningConcat`, and deduplicate auto quality tags across `BREAK` even without a comma after `BREAK`.
+- **CLIP models (`sd15`, `sdxl`, `mugen`, and SDXL anime checkpoints)** keep `BREAK` boundaries, split positive and negative chunks into separate `CLIPTextEncode` nodes chained via ComfyUI's `ConditioningConcat`, and deduplicate auto quality tags across `BREAK` even without a comma after `BREAK`.
 - **Split-encoder ComfyUI prompts** (Anima, Flux, Qwen, and similar) remove `BREAK`/`<break>` markers and flatten line breaks when sent. Your box keeps its layout. (`BREAK` as a whole word is removed; `BREAKFAST` is left alone.) **NovelAI prompts retain line breaks**, including manual `Text:` lettering blocks; added style/chunk tags are placed ahead of that block.
 - Blank blocks contribute nothing, and duplicate commas from joining are collapsed automatically.
 
@@ -162,10 +162,10 @@ Presets can be imported/exported as `.txt` files and sync across browser session
 
 Select a tag in a prompt box (click it or highlight it) and press **Related** in the prompt toolbar. A panel lists tags that go with it:
 
-- **Danbooru:** tags that often appear with it, coloured by category like the autocomplete list. Only the tag itself is sent to Danbooru.
+- **Online tag index:** tags that often appear with it, coloured by category like the autocomplete list. Only the tag itself is queried.
 - **Your gallery:** tags that appear with it in your own saved prompts, with how many images held it. This works offline.
 
-Click a chip to add it right after the selected tag (after its weight, so `(red hair:1.2)` stays intact). Tags already in the prompt are dimmed, and Ctrl+Z undoes an add. If Danbooru is unreachable the panel says so and still shows your gallery's tags.
+Click a chip to add it right after the selected tag (after its weight, so `(red hair:1.2)` stays intact). Tags already in the prompt are dimmed, and Ctrl+Z undoes an add. If the online tag index is unreachable the panel says so and still shows your gallery's tags.
 
 ## LoRA presets
 
@@ -255,9 +255,9 @@ The **Interrogator** section in Settings picks which tagger runs. The dropdown l
 
 The image stays in view beside the results (above them on narrow screens), uncropped, whichever way you opened it. Results are grouped into character/artist/general/copyright categories with confidence percentages and a content rating badge. Select the tags you want and apply them to your prompt as **replace** or **append**, or press **Extract characters** to turn the checked character, copyright and general tags into saved character cards (with duplicate review and optional **Use image as card picture**, leaving artist tags out and leaving your current prompt untouched). Anima `@artist` tags are converted automatically. To interrogate an image already in your gallery, right-click it and choose **Get Image Tags** (see [[Gallery and Metadata]]).
 
-**Describe in words** below the tags writes a natural-language prompt for the image instead, for Flux, Krea, H3 and other models that read prose rather than tags. Pick **Short** or **Detailed** and press **Describe**. You can edit the result, **Copy** it, **Extract characters**, **Append to prompt** or **Replace prompt**. It uses the [[Prompt Assistant]] provider when one is set up (the model has to be able to see images); otherwise it uses a local model that can, **JoyCaption Beta One** when installed or **Qwen3-VL 4B Instruct**. With neither, the panel offers to install one. Installing one here does not change your prompt assistant model.
+**Describe in words** below the tags writes a natural-language prompt for the image instead, for Flux, Krea, H3 and other models that read prose rather than tags. Pick **Short** or **Detailed** and press **Describe**. You can edit the result, **Copy** it, **Extract characters**, **Append to prompt** or **Replace prompt**. It uses the [[Prompt Assistant]] provider when one is set up (the model has to be able to see images); otherwise it uses **Qwen3-VL 4B Instruct** when installed. Without it, the panel offers to install one. Installing one here does not change your prompt assistant model.
 
-The WD v3 taggers have no artist category, so **Detect artists (Kaloscope 3.0)** in Settings > Interrogator (on by default) fills it in: each interrogation also runs the Kaloscope 3.0 artist classifier (about 44,000 Danbooru artists) and adds up to 3 artists scoring at or above the **Artist Threshold** (default 0.10). The model is about 169 MB and downloads the first time. Guesses can be wrong, so check them before using them. The Artists section always shows: when no artist reaches the threshold it lists Kaloscope's closest guesses unticked (click one to add it), and when detection is off it says so with a **Turn on** button.
+The WD v3 taggers have no artist category, so **Detect artists (Kaloscope 3.0)** in Settings > Interrogator (on by default) fills it in: each interrogation also runs the Kaloscope 3.0 artist classifier (about 44,000 indexed artists) and adds up to 3 artists scoring at or above the **Artist Threshold** (default 0.10). The model is about 169 MB and downloads the first time. Guesses can be wrong, so check them before using them. The Artists section always shows: when no artist reaches the threshold it lists Kaloscope's closest guesses unticked (click one to add it), and when detection is off it says so with a **Turn on** button.
 
 **Detect saved characters** in the same section (also on by default) asks the [[Prompt Assistant]] which of your saved characters for the current model are in the image (see [[Generation Basics#characters-tab|Characters tab]]). Matches show as chips above the tags. Picking one switches off the tags its saved prompt already covers, and applying to the prompt inserts the saved character, into a NovelAI character box when there is room. Nothing is added until you pick one. It needs the prompt assistant to be set up.
 
@@ -271,7 +271,7 @@ The positive and negative prompt boxes support standard text editing plus a few 
 
 ## Autocomplete
 
-As you type, MooshieUI suggests tags from the Danbooru and Anima tag databases (and any custom source you add). You can:
+As you type, MooshieUI suggests tags from the standard and Anima tag databases (and any custom source you add). You can:
 
 - add a custom tag source by URL or file upload (JSON or CSV)
 - set the maximum number of suggestions (1 to 50)
@@ -281,7 +281,7 @@ Autocomplete is aware of scheduling brackets and will not trigger inside `<...>`
 
 **LoRA keywords first:** when a LoRA with trigger words is switched on, its matching keywords show at the top of the suggestions with a **LoRA** badge (hover to see which LoRA). They are the same words the LoRA gallery shows as chips. Picking one inserts it exactly as written, and in the main positive prompt it is removed again when you switch the LoRA off. Keywords are not offered in negative prompts. Turn this off in Settings > Autocomplete.
 
-**Tag spell check:** with this enabled in Settings, tags that aren't known Danbooru tags are underlined, and right-clicking one offers "did you mean" corrections from the Danbooru tag set. The browser's native spell check is disabled inside the prompt so it doesn't fight the tag checker. Spell check only runs for tag-based models (SDXL, Illustrious, Pony, SD 1.5, Anima) and NovelAI; natural-language models such as Flux, Krea and Qwen are not checked. Inside a tag prompt, lines that read as sentences are skipped. Common quality, year and score tokens (`masterpiece`, `very aesthetic`, `year 2024`, `score_9_up`) count as known. In NovelAI mode the checker also knows V5 custom tags, quality toggle tokens, `artist:` tokens, `source#` / `target#` / `mutual#` prefixes and `-N::tag::` weights, and skips the `Text:` block.
+**Tag spell check:** with this enabled in Settings, tags that aren't known standard tags are underlined, and right-clicking one offers "did you mean" corrections from the tag set. The browser's native spell check is disabled inside the prompt so it doesn't fight the tag checker. Spell check only runs for tag-based models (SDXL, SDXL anime checkpoints, SD 1.5, Anima) and NovelAI; natural-language models such as Flux, Krea and Qwen are not checked. Inside a tag prompt, lines that read as sentences are skipped. Common quality, year and score tokens (`masterpiece`, `very aesthetic`, `year 2024`, `score_9_up`) count as known. In NovelAI mode the checker also knows V5 custom tags, quality toggle tokens, `artist:` tokens, `source#` / `target#` / `mutual#` prefixes and `-N::tag::` weights, and skips the `Text:` block.
 
 ## Prompt history
 

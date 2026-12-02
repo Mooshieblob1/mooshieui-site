@@ -25,10 +25,9 @@ For a more painterly look, turn on **Painterly textures (beta57)** in the sample
 
 ## Tags, natural language, or both
 
-Anima was trained on Danbooru-style tags, natural language captions and mixtures of the two, so all three work.
+Anima was trained on structured tags, natural language captions and mixtures of the two, so all three work.
 
 - Write tags in **lowercase with spaces**, not underscores: `long hair`, not `long_hair`. Score tags are the only exception (`score_7`).
-- When Danbooru and Gelbooru name a tag differently, use the **Gelbooru** version.
 - The model was trained with random tag dropout, so you do not need every relevant tag.
 - Natural language works best when it is descriptive: aim for at least two sentences. Very short prose prompts give unexpected results.
 - Use normal English capitalisation for character and series names in prose.
@@ -57,9 +56,9 @@ year 2025, newest, normal quality, score_5, highres, safe, 1girl, oomuro sakurak
 | Year | `year 2025`, `year 2024`, ... |
 | Period | `newest`, `recent`, `mid`, `early`, `old` |
 | Meta | `highres`, `absurdres`, `anime screenshot`, `jpeg artifacts`, `official art`, ... |
-| Safety | `safe`, `sensitive`, `nsfw`, `explicit` |
+| Content rating | `safe` |
 
-You can use the human quality tags, the score tags, both, or neither. Put a safety tag in the positive prompt (and the ones you do not want in the negative): the model card warns that short or vague prompts can produce unwanted content otherwise.
+You can use the human quality tags, the score tags, both, or neither. Keep `safe` in the positive prompt so short or vague prompts stay age-appropriate and cleanly framed.
 
 ### Artists need an @
 
@@ -123,7 +122,7 @@ On ComfyUI, MooshieUI turns line breaks into `, ` when it sends a prompt (see [[
 - **Anima ReStyler** in Image Edit redraws a character from a reference in the Anima style. See [[Image Edit Mode]].
 - **ControlNet (Anima LLLite)** needs ComfyUI 0.29 or newer.
 - **TeaCache** and the community **RDBT-Anima LoRA** speed up generation. See [[Generation Basics]].
-- **Autocomplete** suggests tags from the Anima tag database alongside Danbooru's.
+- **Autocomplete** suggests tags from the Anima tag database alongside the standard tag catalog.
 
 ### Anima Camera
 

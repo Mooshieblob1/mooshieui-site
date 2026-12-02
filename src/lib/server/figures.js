@@ -140,8 +140,8 @@ export const FIGURES = {
 			after: 'Characters',
 			html: shot(
 				'/assets/screenshots/ui-novelai-workspace.avif',
-				'MooshieUI NovelAI V5 Full workspace with multi-character slots, Precise Reference character cards, and Anlas indicator',
-				'NovelAI V5 Full workspace: per-character positive and undesired prompts, Precise Reference portraits, and Anlas budgeting.',
+				'MooshieUI NovelAI V5 workspace with multi-character slots, Precise Reference character cards, and Anlas indicator',
+				'NovelAI V5 workspace: per-character positive and undesired prompts, Precise Reference portraits, and Anlas budgeting.',
 				1500,
 				940
 			)
