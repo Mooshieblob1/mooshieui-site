@@ -39,7 +39,7 @@ The **Style Transfer** panel uses RFInversion through ComfyUi-Untwisting-RoPE an
 |---|---|---|
 | Flux.1 dev / schnell / krea | Flux Redux | `flux1-redux-dev.safetensors` in `models/style_models/` + `sigclip_vision_patch14_384.safetensors` in `models/clip_vision/` |
 | SD1.5 | IP-Adapter Plus | `ip-adapter-plus_sd15.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` in `models/clip_vision/` |
-| SDXL / Illustrious / Pony | IP-Adapter Plus | `ip-adapter-plus_sdxl_vit-h.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` |
+| SDXL-family anime checkpoints | IP-Adapter Plus | `ip-adapter-plus_sdxl_vit-h.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` |
 | Anima | Anima Reference Adapter v2 (character reference) or Art style (training-free, no download) | `anima_ref_adapter_v2_r64.safetensors` in `models/loras/` for character mode (downloaded from the panel or on the first run); Art style needs no extra file |
 | All other families | Not supported | -- |
 

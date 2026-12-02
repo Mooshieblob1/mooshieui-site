@@ -16,7 +16,7 @@ The **Enhance** button above the prompt box opens a chat window. Applying an ans
 
 **Use memory notes** (Enhance and Enhance for V5, under **Options** when saved characters have memory) is ticked each time the chat opens. Untick it when a composition keeps failing: that rewrite sends no memory notes and learns nothing, so it works from your text and the saved looks alone. Character memory works with both external providers and natural-language bundled local models (using tighter context budgets and review-before-save for learned facts on bundled models). On external providers, facts a rewrite learns are saved to memory when you apply it.
 
-**Reference images** attaches up to four pictures to point at, for example "use the outfit from image 1". Add them with **Upload**, **Paste** or **Gallery**, with an optional **Label** each. They need a model that can see images: a vision-capable model on an external provider, or a local Qwen3-VL model (4B or 8B Instruct), Qwen3.6 35B-A3B or Qwen3.8 27B. Other local models cannot see them and write from your text alone. When using **Describe in words** in Interrogate while an active external model is text-only, MooshieUI automatically routes the description request to your installed bundled JoyCaption model when available.
+**Reference images** attaches up to four pictures to point at, for example "use the outfit from image 1". Add them with **Upload**, **Paste** or **Gallery**, with an optional **Label** each. They need a model that can see images: a vision-capable model on an external provider, or a local Qwen3-VL model (4B or 8B Instruct), Qwen3.6 35B-A3B or Qwen3.8 27B. Other local models cannot see them and write from your text alone. When using **Describe in words** in Interrogate while an active external model is text-only, MooshieUI automatically routes the description request to your installed local vision-language model when available.
 
 Nothing changes until you choose. Each answer arrives in the chat and you can ask follow-up questions or give feedback before applying it. When an answer is ready, the action buttons appear:
 
@@ -27,7 +27,7 @@ Nothing changes until you choose. Each answer arrives in the chat and you can as
 
 **Undo** next to the Enhance button reverses the last apply (including restored or newly attached **Precise References**). Pressing **Stop** while an answer is generating cancels it. You can also click **Edit character** in the Enhance chat window to switch to **Edit Character with AI** (modifying a saved character card with **Attach card picture**, Undo-backed **Update character**, or **Save as variant** without touching your scene prompts), and click **Scene Enhance** to switch back.
 
-For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance writes full sentences instead of danbooru-style tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
+For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance writes full sentences instead of structured tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
 
 ## Sessions
 
@@ -48,11 +48,11 @@ Every answer joins the conversation when it arrives, so feedback on an answer yo
   - **Tags only** merges **Cues to include**, adds **Avoid / UC** tags, strips `#slug` tokens, and removes **Never negate in UC** terms immediately with no LLM call.
   - Prompts just applied from Enhance chat with the same active recipes skip a duplicate AI pass at Generate time.
 
-## Minors and explicit content
+## Prompt safety rules
 
-Enhance, Remember, Update, Use and Write with AI refuse to send a request that pairs a clear minor (child, kid, schoolgirl, an age under 18, or a saved character marked as a minor) with explicit words in what you typed. In all three Enhance flows (since v2.3.42) the check also covers the prompt being edited and your earlier requests in the session, since those are sent too. Since v2.3.40 the check never reads saved memory notes, so a note mentioning a character's age cannot block an unrelated request. Suggestive words alone, ambiguous words, and phrases such as "minor changes" or "remove all sexual content" do not trip it. The refusal names the words that tripped it.
+Enhance, Remember, Update, Use and Write with AI enforce age-appropriate prompt rules and provider safety policies across active prompts and conversation history, and never reword prompts to bypass safety filters. Requests involving younger characters follow strict safety rules automatically.
 
-Since v2.3.41, anything that writes memory notes (Remember, Write with AI, Update suggestions and the V5 memory field) states a character's age as what it is ("an adult", "24 years old"), never as what it is not, and rewrites an old line that does. Notes already worded like "not a child or a teenager" or "no longer a child" are read as negations and do not count as a minor.
+Since v2.3.41, memory notes (Remember, Write with AI, Update suggestions and the V5 memory field) store clear positive age descriptions (for example "24 years old") rather than negations.
 
 ## Music writing
 
@@ -68,7 +68,7 @@ In Music, **Enhance style** and **Generate lyrics** use the configured assistant
 - The bundled model list includes bigger opt-in models for cards that can run them: Qwen3-VL 8B Instruct (sees images), Qwen3 30B-A3B, Qwen3.6 35B-A3B and Qwen3.8 27B. They are never the automatic pick, and variants that won't fit are greyed out. Mixture-of-experts models (30B-A3B, 35B-A3B) too big for your GPU can run with their experts in system RAM, marked **experts in RAM**: slower than fully on the GPU, much faster than CPU only.
 - The bundled llama.cpp is b12500, which the newest Qwen models need. Thinking is turned off per request, so replies stay quick and in the format asked for.
 - **Prompt detail tier** (**Settings > Prompt Assistant**) tunes instruction size and output format for your model: **Auto** selects **Compact (4B-14B / local)** for small or local models, **Standard (27B-35B / mini)** for mid-sized open weights, mini cloud models, or local OpenAI-compatible servers, and **Full (frontier models)** for frontier APIs. Compact and Standard slice NovelAI V5 and MiniMax H3 rules down to only what the current request triggers, rank long character memory notes by relevance to your request, and enable structured JSON output (falling back automatically if a server rejects `response_format`).
-- **Danbooru grounding & Online Danbooru character & tag lookup**: Enhance and character chat match canonical character tags, copyrights/series, artists, and general tags offline from MooshieUI's baked-in Danbooru corpus. Turning on **Online Danbooru character & tag lookup** under **Settings > Prompt Assistant** lets MooshieUI query Danbooru's read-only tag, wiki, and related-tag endpoints for unknown proper names on demand (never sending your prompts) and caches results in a local SQLite database for 30 days.
+- **Character & tag grounding**: Enhance and character chat match canonical character tags, copyrights/series, artists, and general tags offline from MooshieUI's built-in corpus, with an optional read-only online tag index lookup for unknown proper names cached locally for 30 days (never sending your prompts).
 - An idle watchdog stops the server automatically when it has not been used for a while, freeing memory.
 
 ## Easy AI Setup
@@ -133,7 +133,7 @@ Reference images in the Enhance window need a model that can see images: a visio
 
 **Reasoning effort** sets how long models that think before answering spend thinking: **Low (fastest, recommended)**, **Medium**, **High (slowest)** or **Model default**. It shows for providers whose models accept an effort, including **Nous Research** (for Hermes 4 reasoning models) and **Self-hosted (OpenAI-compatible)** servers such as Ollama and LM Studio (`enable_thinking: false` / reasoning off, falling back automatically if a server rejects extra request fields). Low is the default and suits prompt work. Before v2.3.34 no effort was sent, so some models (Grok 4.6 and 4.7, for example) thought at their slow default and often timed out. Thinking models also get a longer timeout and extra room in their answer budget.
 
-On Anthropic and OpenRouter Anthropic models, NovelAI V5 Enhance also enables ephemeral prompt caching for the static **Full** V5 system prompt block to reduce repeated input costs.
+On Anthropic and OpenRouter Anthropic models, NovelAI V5 Enhance also enables ephemeral prompt caching for the static V5 system prompt block to reduce repeated input costs.
 
 ### Fallback models
 

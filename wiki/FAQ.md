@@ -15,7 +15,7 @@ Drag or paste the PNG back into MooshieUI. It reads the embedded metadata and fi
 
 ## How do I queue many variations at once?
 
-Use a **Wildcard (in order)** preset (the Generate button can queue the whole ordered run), or use the [[Compare Grid]] for explicit per-cell parameter sweeps.
+Use a **Wildcard (in order)** preset (the Generate button can queue the whole ordered run), or use the [[Compare Grid]] for dedicated per-cell parameter sweeps.
 
 ## Can I run this on my phone?
 
