@@ -4,14 +4,15 @@ How to write prompts for NovelAI Diffusion V5 and V4.5/V4 in MooshieUI. The prom
 
 ## The basics
 
-- **Tags, prose, or both.** NovelAI understands structured tags and full sentences, and you can mix them. Tag suggestions in NovelAI's own site show how well the model knows a tag; MooshieUI's autocomplete draws on the standard tag database (see [[Prompting Guide#autocomplete|Autocomplete]]).
+- **Tags, prose, or both.** NovelAI understands Danbooru-style tags and full sentences, and you can mix them. Tag suggestions in NovelAI's own site show how well the model knows a tag; MooshieUI's autocomplete draws on the Danbooru tag database (see [[Prompting Guide#autocomplete|Autocomplete]]).
 - **Important things first.** Keep the subject and what matters most in the front half of the prompt. NovelAI's suggested order is `1boy, 1girl, characters, series, everything else`. On V3 and older, earlier tags weigh more; V4 and later are less sensitive to order, but the convention still helps.
 - **Mind the length.** Each model has a token limit, and MooshieUI shows a counter under every prompt box against it.
 
 | Model | Prompt limit (NovelAI) | Text rendering limit |
 |-------|-------------------------|----------------------|
-| V5 | up to ~1,471 tokens over the base prompt | up to 750 characters |
-| V4.5, V4 | about 512 T5 tokens over the base prompt and all character prompts combined | 118 characters |
+| V5 Full | about 1,471 tokens over the base prompt | 750 characters |
+| V5 Curated | about 703 tokens over the base prompt | 374 characters |
+| V4.5 Full, V4 Full | about 512 T5 tokens over the base prompt and all character prompts combined | 118 characters |
 
 V4.5 and V4 use the T5 tokenizer, which does not support most Unicode characters (emoji, Japanese). V5 supports prompting in Japanese and other languages.
 
@@ -29,7 +30,7 @@ V4.5 and V4 use the T5 tokenizer, which does not support most Unicode characters
 
 NovelAI suggests `high complexity` for normal, good-looking images; `ultra` and even `low` can suit stylised ones.
 
-Some tags were renamed because `|` is reserved: write `peace sign` (not `v`), `double peace`, `bar eyes`, `open \m/`, `neutral face`, `neco-arc eyes` and `character image` (not `tachi-e`).
+Some tags were renamed because `|` is reserved: write `peace sign` (not `v`), `double peace`, `bar eyes`, `open \m/`, `neutral face`, `neco-arc eyes`, `square bikini` (not `eyepatch bikini`) and `character image` (not `tachi-e`).
 
 **Transparent backgrounds.** On V5, MooshieUI's **Transparent BG** option asks for a real alpha channel, like NovelAI's toggle. You can also prompt the tags yourself; NovelAI notes that strengthening helps, for example `2.1::transparent background::`.
 
@@ -57,13 +58,13 @@ The **Quality tags** option in the NovelAI options panel appends NovelAI's quali
 
 | Model | Standard | Light |
 |-------|----------|-------|
-| V5 | `, very aesthetic, masterpiece, no text` | `, very aesthetic, amazing quality, no text` |
-| V4.5 | `, location, very aesthetic, masterpiece, no text` | Not offered |
-| V4 | `, no text, best quality, very aesthetic, absurdres` | Not offered |
+| V5 Full, V5 Curated | `, very aesthetic, masterpiece, no text` | `, very aesthetic, amazing quality, no text` |
+| V4.5 Full | `, location, very aesthetic, masterpiece, no text` | Not offered |
+| V4 Full | `, no text, best quality, very aesthetic, absurdres` | Not offered |
 
-These match NovelAI's own toggle for every model. Up to v2.3.41, MooshieUI left the leading `location` out on V4.5; releases after v2.3.41 include it.
+These match NovelAI's own toggle for every model. Up to v2.3.41, MooshieUI left the leading `location` out on V4.5 Full; releases after v2.3.41 include it.
 
-The **Undesired content preset** (Heavy, Light, Human focus, or None) puts NovelAI's preset tags ahead of your own Undesired Content. The panel only lists what the selected model supports. On V5 with **Effort: Medium**, the preset is fixed to Heavy and your own Undesired Content is not sent, so use negative emphasis instead.
+The **Undesired content preset** (Heavy, Light, Human focus, Furry focus, or None) puts NovelAI's preset tags ahead of your own Undesired Content. The panel only lists what the selected model supports. On V5 Full with **Effort: Medium**, the preset is fixed to Heavy and your own Undesired Content is not sent, so use negative emphasis instead.
 
 ## Several characters
 
@@ -93,7 +94,7 @@ Picking a NovelAI model sets 23 steps, guidance 7, Euler Ancestral and Karras. N
 
 Keep steps low while you look for a composition, then refine the one you like with **Enhance** (see [[NovelAI Backend#enhance-upscale-and-variations|Enhance, Upscale and Variations]]). On Opus, NovelAI does not charge Anlas for single images at 28 steps or fewer at normal sizes (V5 has a usage limit on these).
 
-**Effort** (V5): **Medium** runs NovelAI's distilled model at 14 steps with Euler Ancestral, for about 40% less cost. Guidance still applies, guidance rescale does not, Undesired Content is fixed as described above, and active Precise References require **High** effort.
+**Effort** (V5 Full only): **Medium** runs NovelAI's distilled model at 14 steps with Euler Ancestral, for about 40% less cost. Guidance still applies, guidance rescale does not, Undesired Content is fixed as described above, and active Precise References require **High** effort.
 
 ## Image references
 

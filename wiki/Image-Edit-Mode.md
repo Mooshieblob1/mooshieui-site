@@ -29,7 +29,7 @@ Qwen Image Edit Plus taking three references is what makes it useful for combini
 
 **FLUX 3 Klein** (distilled or Base) takes up to 10 references. The panel starts with three slots and adds one each time you fill the last. Refer to the images by order in the prompt (the first image, the second image) and describe the whole result, not only the change. The output size follows your width and height.
 
-**Anima ReStyler** works differently from the instruction families: instead of applying a described change, it redraws the character from your reference image in the Anima style, and the output matches the reference image's own size. It runs on an Anima checkpoint plus the Anima Edit LoRA, which downloads from within the app with the **Download Anima Edit LoRA (350 MB)** button. Download access may require an external model hub API key or VPN depending on your network.
+**Anima ReStyler** works differently from the instruction families: instead of applying a described change, it redraws the character from your reference image in the Anima style, and the output matches the reference image's own size. It runs on an Anima checkpoint plus the Anima Edit LoRA, which downloads from within the app with the **Download Anima Edit LoRA (350 MB)** button. The LoRA comes from Civitai, so an API key or a VPN may be needed.
 
 If you switch to Image Edit while a model that cannot edit images is loaded, the panel warns you and asks for an edit-capable model. Load one from [[Models and the Model Hub]].
 

@@ -8,7 +8,7 @@ While the app starts, an "Initializing..." overlay covers the content area until
 
 ## Finding a setting
 
-Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, AI assistants (MCP), Model Hubs, NovelAI, Cloud voice and video, Queue, Account, Shortcuts, Help & Updates, and Developer. Available categories depend on your role and deployment.
+Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, AI assistants (MCP), CivitAI, NovelAI, Cloud voice and video, Queue, Account, Shortcuts, Help & Updates, and Developer. Available categories depend on your role and deployment.
 
 - **Search settings** - the search box above the sidebar narrows it to the categories whose name or contents match. If nothing matches, the page says "No settings match your search."
 - The category you were on is remembered, so reopening Settings returns you to it.
@@ -28,11 +28,11 @@ Settings is split into categories, each on its own page, picked from a sidebar o
 
 ## Autocomplete settings
 
-- Choose tag sources (standard tag catalog, Anima, and custom).
+- Choose tag sources (Danbooru, Anima, and custom).
 - Add a custom tag source by URL or file (JSON or CSV).
 - Set maximum suggestions (1 to 50).
 - Enable the clickable overlay to edit tag weights inline. See [[Prompting Guide]].
-- **Tag spell check** - underline tags that aren't known catalog tags and offer "did you mean" corrections on right-click. Toggle on or off.
+- **Tag spell check** - underline tags that aren't known Danbooru tags and offer "did you mean" corrections on right-click. Toggle on or off.
 - **LoRA keywords first** - suggest the trigger words of switched-on LoRAs at the top of the list. On by default.
 
 ## Accessibility
@@ -74,17 +74,18 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 
 - **Manual save mode** holds completed images and videos in the preview until you choose **Save to Gallery** or **Discard**.
 - **Never auto-delete gallery images** disables the default seven-day cleanup of user/moderator galleries, including videos. Admin/root-gallery files are exempt from that cleanup already.
+- **Flag NSFW images by prompt keywords** sets the keywords that mark images as NSFW for the gallery's NSFW filter and blur. **Reset to defaults** restores the list. See [[Gallery and Metadata]].
 - **Linked folders** (desktop) shows images from other folders in the gallery without copying them. See [[Gallery and Metadata]].
 - **Import Images from Directory** copies images from a SwarmUI output, ComfyUI output or any other image folder into your gallery, keeping their metadata.
 - **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`. **Detect artists (Kaloscope 3.0)** and **Detect saved characters** are both on by default for new installs (existing settings are kept); see [[Prompting Guide]].
 - **AI assistants (MCP)** turns on the local MCP server that lets AI assistants generate and search your gallery; see [[AI Assistants and MCP]].
-- **Model Hub API & Proxy** stores your optional external model hub API key and proxy URL (`http://`, `https://`, `socks5://`, or `socks5h://`) for API requests and model downloads.
+- **CivitAI** stores your optional API key and **CivitAI Proxy URL** (`http://`, `https://`, `socks5://`, or `socks5h://`, applied only to CivitAI API requests and CivitAI model downloads).
 - **NovelAI** manages your saved API key and Anlas/Opus readout. Users and moderators use their own encrypted key; admins use the owner's key. See [[NovelAI Backend]].
 - **Cloud voice and video** stores ElevenLabs and fal.ai API keys for the [[Anime Scenes]] page, one write-only field per provider. Builds up to v2.3.41 also show a Segmind field; nothing uses that key, and later builds only show it so a saved key can be cleared. A saved key is never shown again, and **Clear** removes it. On a server each account has its own encrypted keys; the owner's keys are never sent to any client.
 
 ### API keys from environment variables
 
-The instance owner can keep API keys out of MooshieUI's config. Under each API key field (cloud voice and video, NovelAI, external model hubs and the prompt assistant's external LLM), **Use an environment variable instead** switches the field to take a variable name such as `FAL_KEY`. The key is then read from MooshieUI's environment every time it is used and never written to disk. A status line reads "Reading the key from FAL_KEY." or warns that the variable is not set. Only the owner can name a variable; other accounts keep their own saved keys.
+The instance owner can keep API keys out of MooshieUI's config. Under each API key field (cloud voice and video, NovelAI, CivitAI and the prompt assistant's external LLM), **Use an environment variable instead** switches the field to take a variable name such as `FAL_KEY`. The key is then read from MooshieUI's environment every time it is used and never written to disk. A status line reads "Reading the key from FAL_KEY." or warns that the variable is not set. Only the owner can name a variable; other accounts keep their own saved keys.
 
 ### Help & Updates
 
@@ -106,7 +107,7 @@ In Settings -> Shortcuts, click any shortcut to bind a new key combination (pres
 
 ## Quality Tags
 
-- **Auto-apply quality tags** - prepends the recommended quality tags for supported models (Anima, SDXL anime checkpoints, Nanosaur). If results look blurry or low quality, check that this is still on.
+- **Auto-apply quality tags** - prepends the recommended quality tags for supported models (Anima, Illustrious/NoobAI, Nanosaur). If results look blurry or low quality, check that this is still on.
 - **Customize quality tags** - overrides the default tags. The defaults work well for most models; reset them if results get worse.
 - **Advanced Mode** - stops MooshieUI from applying the recommended steps, CFG, sampler, scheduler and dimensions when you switch checkpoints, so your current settings carry over to every model. Model family detection still works. Off by default, and it asks for confirmation before turning on.
 

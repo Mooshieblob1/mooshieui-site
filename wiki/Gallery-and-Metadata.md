@@ -27,7 +27,7 @@ Every tile and Detailed View row has a checkbox (shown on hover, always shown on
 
 - **Shift+click** selects a range, **Ctrl/Cmd+click** picks single images, **Ctrl/Cmd+A** selects everything the current filters show. **Escape** clears and **Delete** deletes. With **Group By** on, each group header has its own checkbox.
 - **Arrow keys** move a cursor through the grid. **Shift+arrow** extends the selection, **Space** selects, **Enter** opens the image.
-- The bar at the bottom moves the selection to a board, sets rating or favourite, compares two images, or deletes.
+- The bar at the bottom moves the selection to a board, sets rating, favourite or NSFW, compares two images, or deletes.
 - **Eagle** sends the selected images to Eagle when Eagle export is on. See [Eagle export](#eagle-export).
 - **Export** (desktop) asks for a folder and writes a copy of every selected image there with its metadata embedded. Videos are copied as they are.
 
@@ -63,14 +63,15 @@ The **Filters** button next to the search box folds the filter panel down to the
 
 **Reset filters**, at the end of the board row, appears whenever a search or any filter is narrowing the gallery and clears all of them at once. Sort, grouping and view stay as they are. It stays visible with the filters folded.
 
-## Search and favourites
+## Search, favourites and NSFW
 
 In v2.3.21 and later the gallery toolbar has a search box and more filters.
 
-- **Search** looks through each image's prompt, model, LoRAs and file name. Every word must appear. `"red scarf"` in quotes matches the exact phrase, and `-hat` leaves out images that contain hat. The fields `neg:`, `model:`, `lora:`, `sampler:`, `scheduler:` and `file:` search one part only, for example `neg:blurry` or `model:sdxl`. `seed:`, `steps:` and `cfg:` take a number with `=`, `>`, `>=`, `<` or `<=`, for example `steps:>=30`. The **?** button next to the box lists the syntax.
-- **Favourites and ratings** - mark an image as a **Favourite** or give it 1 to 5 stars. Filter with **Favourites only** and the **Rating** filter, or sort by rating. In the lightbox, `1` to `5` set the rating, `0` clears it and `F` toggles favourite.
+- **Search** looks through each image's prompt, model, LoRAs and file name. Every word must appear. `"red scarf"` in quotes matches the exact phrase, and `-hat` leaves out images that contain hat. The fields `neg:`, `model:`, `lora:`, `sampler:`, `scheduler:` and `file:` search one part only, for example `neg:blurry` or `model:illustrious`. `seed:`, `steps:` and `cfg:` take a number with `=`, `>`, `>=`, `<` or `<=`, for example `steps:>=30`. The **?** button next to the box lists the syntax.
+- **Favourites and ratings** - mark an image as a **Favourite** or give it 1 to 5 stars. Filter with **Favourites only** and the **Rating** filter, or sort by rating. In the lightbox, `1` to `5` set the rating, `0` clears it, `F` toggles favourite and `N` toggles NSFW.
+- **NSFW** - images whose prompt contains one of the keywords in Settings > Gallery are flagged NSFW automatically, unless you have marked them yourself. The **NSFW** filter offers **Show all**, **Hide NSFW** and **Only NSFW**. **Blur NSFW** (off by default) blurs them in the gallery, the bottom strip and the image picker, and the lightbox covers them until you choose **Show NSFW image**.
 
-Favourites and ratings belong to your account and sync like boards, so browser and LAN users keep them across devices.
+Favourites, ratings and NSFW marks belong to your account and sync like boards, so browser and LAN users keep them across devices.
 
 ## Linked folders (desktop)
 
@@ -100,7 +101,7 @@ Generation parameters are embedded into your saved images so they can be read ba
 - **Stealth alpha** - parameters are always hidden in the least-significant bits of the alpha channel alongside container chunks on opaque PNG and lossless WebP saves, exports and clipboard copies (falling back to container chunks when an image has real transparency). It is readable client-side without a server round-trip.
 - **IPTC AI disclosure** - every saved or exported PNG, NovelAI PNG, WebP, JXL, MP4 and AVIF includes an IPTC `DigitalSourceType` declaration (`trainedAlgorithmicMedia`) in XMP so standard inspectors and platforms can identify AI-generated media. Any pre-existing XMP properties on the file are merged and kept intact.
 - **JPEG XL (JXL)** - SwarmUI-compatible JSON goes in an `xml ` box alongside the IPTC XMP box (preserving any pre-existing non-JSON XMP properties).
-- **WebP** - parameters are stored as an EXIF UserComment following the A1111 convention, alongside stealth alpha, preserved ICC profiles and the IPTC `XMP ` chunk, so exiftool and standard web UIs read them back.
+- **WebP** - parameters are stored as an EXIF UserComment following the A1111 convention, alongside stealth alpha, preserved ICC profiles and the IPTC `XMP ` chunk, so exiftool, CivitAI and the usual web UIs read them back.
 - **NovelAI PNGs** - original provider text chunks and NovelAI's own stealth data survive saving, clipboard copying and face-detail compositing, so novelai.net still recognises the file. To show it was made with MooshieUI and mark AI provenance, the app splices a small `MooshieUI` text chunk and an `XML:com.adobe.xmp` `iTXt` chunk at the end of the file (without touching pixels, `IDAT`, NovelAI chunks or NovelAI stealth alpha). Copying or exporting the same image again never adds duplicates. The metadata panel shows **Source: MooshieUI (NovelAI)** for these and **NovelAI** for images straight from novelai.net, while the settings still come from NovelAI's own data. The import dialog understands their characters and NovelAI options. See [[NovelAI Backend]].
 
 ## Image Info

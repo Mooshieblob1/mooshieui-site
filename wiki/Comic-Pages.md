@@ -25,7 +25,7 @@ Switch between **Grid** and **Freeform** mode in the toolbar:
 
 ## Panels and prompting
 
-Tag-assisted fields (**Style for every panel**, **Setting**, **Page setting override**, **Cast** **Appearance** and **Negative**, and each panel's **Prompt**, **Negative**, and **Setting for this panel**) use the same tag autocomplete, spellcheck, weight adjustment, and LoRA keyword suggestions as the main Generate page. **Story beat** and **Dialogue** stay plain text.
+Tag-assisted fields (**Style for every panel**, **Setting**, **Page setting override**, **Cast** **Appearance** and **Negative**, and each panel's **Prompt**, **Negative**, and **Setting for this panel**) use the same Danbooru tag autocomplete, spellcheck, weight adjustment, and LoRA keyword suggestions as the main Generate page. **Story beat** and **Dialogue** stay plain text.
 
 - **Each panel** makes one image per panel at the panel's own shape and pixel budget, then crops them onto the page. Very tall or wide panels are clamped to between 1:3 and 3:1.
 - **Whole page** makes the active page in one NovelAI image (up to 6 panels), with each panel's prompt placed at its position. It needs a NovelAI model. See [[NovelAI Backend]].
