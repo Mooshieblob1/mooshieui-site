@@ -2,15 +2,19 @@
 
 In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Video runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
 
-**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI (or **Comfy Cloud (MiniMax H3)** via Comfy Credits), since NovelAI has no video endpoint.
+**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI (or **Comfy Cloud (Partner Nodes)** via Comfy Credits), since NovelAI has no video endpoint.
 
-## Comfy Cloud (MiniMax H3)
+## Comfy Cloud (Partner Nodes)
 
-When your account holds paid Comfy Credits (`Settings > Cloud voice and video` or **Prompt Assistant** with a `ck_...` API key), **Target GPU** in the Generate footer includes **Comfy Cloud (MiniMax H3)** and runs even if local ComfyUI is offline.
+When your account holds paid Comfy Credits (`Settings > Cloud voice and video` or **Prompt Assistant** with a `ck_...` API key), **Target GPU** in the Generate footer includes **Comfy Cloud (Partner Nodes)** and runs even if local ComfyUI is offline.
 
-- **Cloud model** picks between **MiniMax H3** (`768P` / `2K`, 4-15 s), **MiniMax H3 Max** (`480P` / `768P`, 5-15 s), **MiniMax H3 Max Turbo** (`480P` / `768P`, 5-15 s, First / Last Frame only), and **Comfy Cloud H3 [Beta]** (`480p` / `720p`, 5-15 s, First / Last Frame only), with a matching **Resolution** selector and an inline cost estimate beside Generate.
-- **Reference Images** with **MiniMax H3** or **MiniMax H3 Max** can cite uploaded images in the prompt as `@Image1`, `@Image2`, ...
-- Local VRAM warnings, pixel budget, draft previews, Turbo LoRAs, TeaCache, and RIFE interpolation are hidden while targeting Comfy Cloud, and finished clips stream straight into the preview and gallery.
+- **Cloud model** offers 12 partner video models with matching **Resolution**, **Aspect Ratio** (including `21:9` on supported models), **Generate audio** (where supported), and an inline cost estimate beside Generate:
+  - **MiniMax H3** (`768P` / `2K`, 4-15 s), **MiniMax H3 Max** (`480P` / `768P`, 5-15 s), **MiniMax H3 Max Turbo** (`480P` / `768P`, 5-15 s, First / Last Frame), and **Comfy Cloud H3 [Beta]** (`480p` / `720p`, 5-15 s, First / Last Frame). MiniMax H3 and MiniMax H3 Max support **First / Last Frame** and up to 9 **Reference Images**.
+  - **Google Veo 3.1** (`720p` / `1080p` / `4k`, 4 / 6 / 8 s), **Google Veo 3.1 Fast** (`720p` / `1080p` / `4k`, 4 / 6 / 8 s), and **Google Veo 3.1 Lite** (`720p` / `1080p`, 4 / 6 / 8 s) with **First / Last Frame**, negative prompt, and **Generate audio**.
+  - **Grok Video 1.5** (`480p` / `720p` / `1080p`, 1-15 s, First Frame plus up to 7 **Reference Images**) and **Grok Video 1.5 Lite** (`480p` / `720p` / `1080p`, 1-15 s, First Frame).
+  - **LTX 2.5 Fast** (`720p` / `1080p` / `1440p` / `2160p`, 6 / 8 / 10 s), **LTX 2.5 Pro** (`720p` / `1080p`, 6 / 8 / 10 s), and **FLUX 3 Video** (`720p` / `1080p` / `1440p` / `2160p`, 5-20 s) with **First / Last Frame** and **Generate audio**.
+- **Reference Images** with **MiniMax H3**, **MiniMax H3 Max**, or **Grok Video 1.5** can cite uploaded images in the prompt as `@Image1`, `@Image2`, ...
+- **LoRAs**, **Timeline**, local VRAM warnings, pixel budget, draft previews, Turbo LoRAs, TeaCache, and RIFE interpolation are hidden while targeting Comfy Cloud, and finished clips stream straight into the preview and gallery.
 
 ## Models
 

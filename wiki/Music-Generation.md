@@ -1,8 +1,10 @@
 # Music Generation
 
-Open **Music**, then use **Create** to compose a song or **Library** to browse your saved tracks and playlists. Music uses YuE2 through ComfyUI and is available in the desktop, browser and mobile layouts.
+Open **Music**, then use **Create** to compose a song or **Library** to browse your saved tracks and playlists. Music uses YuE2 through ComfyUI (or cloud Partner models with paid Comfy Credits) and is available in the desktop, browser and mobile layouts.
 
 ## Models and setup
+
+With paid Comfy Credits, the **Checkpoint** selector also unlocks a **Comfy Credits (Partner Nodes)** group that runs without local ComfyUI and saves tracks as FLAC: **MiniMax Music 3 [Beta]** (10-240 s, supports lyrics) and **Sonilo Music 1.5** (10-360 s, style-only instrumental prompts).
 
 Connect to ComfyUI, open **Generation settings**, then **Models and setup**. Choose **Download INT8 · 4.0 GB** or **Download BF16 · 7.8 GB**, then **Refresh** and select the **YuE2 checkpoint**. Downloads follow the account's model-download permissions. The official Comfy-Org checkpoints belong in `ComfyUI/models/checkpoints` and include the generator, text encoder and audio VAE.
 

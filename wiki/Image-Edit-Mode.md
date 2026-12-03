@@ -33,6 +33,8 @@ Qwen Image Edit Plus taking three references is what makes it useful for combini
 
 If you switch to Image Edit while a model that cannot edit images is loaded, the panel warns you and asks for an edit-capable model. Load one from [[Models and the Model Hub]].
 
+With paid Comfy Credits, nine cloud Partner image models also work in **Image Edit** without local ComfyUI: **Nano Banana 2.1** (up to 14 reference images), **Nano Banana Pro** (up to 14), **FLUX 3 Image** (up to 10), **GPT Image 2.6** (up to 16), **Seedream 5.5** (up to 10), **Grok Image 2.0** (up to 3), **MiniMax H3 Image** (up to 16), **Qwen Image 3 Pro** (up to 3), and **Krea 3 Image** (up to 8).
+
 ## Using it
 
 1. Select an edit-capable checkpoint.
