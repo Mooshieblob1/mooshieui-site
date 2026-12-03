@@ -90,6 +90,7 @@ If you'd rather not use the bundled local model, turn on **External LLM endpoint
 - **xAI (Grok)**
 - **xAI (Grok, SuperGrok sign-in)**
 - **OpenRouter**
+- **Comfy Credits (Partner LLM)** (unlocked once your saved `ck_...` key holds paid Comfy Credits; reads model suggestions from ComfyUI's `nodes_openrouter.py` when present with built-in fallbacks, shows live balance status, and surfaces HTTP 402/409/429 recovery links)
 - **Nous Research**
 - **Self-hosted (OpenAI-compatible)** for LM Studio, Ollama, vLLM, and anything else that speaks the OpenAI chat API.
 

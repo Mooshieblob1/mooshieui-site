@@ -37,7 +37,7 @@ Any other models in `models/upscale_models/` also appear in the dropdown.
 ### Guidance nodes (anti-hallucination)
 
 - **Soft Guidance (CFG Rescale)** - toggle in Upscale Settings to reduce extra hands/objects at low denoise. Adjustable multiplier (0.0 to 1.0, default 0.4).
-- **Smart Guidance (positive-biased adaptive)** - toggle in Sampler Settings to bias the model toward positive conditioning across all passes.
+- **Smart Guidance (positive-biased adaptive)** - ComfyUI-only toggle in Sampler Settings to bias the model toward positive conditioning across all passes (hidden when a NovelAI model is selected).
 
 These are custom nodes (`MooshieSoftGuidance`, `MooshieSmartGuidance`) installed automatically.
 

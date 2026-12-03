@@ -13,7 +13,7 @@ The editor opens full screen. Layout and shortcuts follow Photoshop: tools on th
 
 | Tool | Key | Notes |
 |------|-----|-------|
-| Move | V | Drag the active layer, or drag a handle to resize it (Shift frees the proportions). Arrow keys nudge by 1 px, Shift+arrow by 10. |
+| Move / Resize | V | Drag the active layer, drag inside a selection to lift and move the selected pixels onto a new layer, or drag a handle to resize (hold Shift to stretch). Arrow keys nudge by 1 px, Shift+arrow by 10. |
 | Hand | H, or hold Space | Pan the view. |
 | Zoom | Z | Also the mouse wheel. Ctrl+0 fits, Ctrl+1 is 100%, Ctrl+= and Ctrl+- zoom in and out. |
 | Crop | C | Free, Original, 1:1, 4:5, 2:3, 3:2, 16:9, 9:16. Enter applies, Esc cancels. |
@@ -25,7 +25,7 @@ The editor opens full screen. Layout and shortcuts follow Photoshop: tools on th
 | Lasso | L | Freehand selection. |
 | Text | T | Click to place a line, type in the options bar, pick font, size, bold, italic and colour. |
 
-A selection limits the brush, eraser, clone stamp, Fill (Alt+Backspace) and Clear (Delete). Adjustments always apply to the whole image.
+A selection limits the brush, eraser, clone stamp, Fill (Alt+Backspace) and Clear (Delete). The selection bar also includes **Move / Resize** (Ctrl+Shift+J, cuts the selection to a new layer and switches to **Move / Resize (V)**) and **Copy to layer** (Ctrl+J, copies the selection to a new layer). Adjustments always apply to the whole image.
 
 The top bar also has rotate left and right, flip horizontal and vertical, and Image size (Ctrl+Alt+I) with a proportions lock.
 

@@ -2,7 +2,15 @@
 
 In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Video runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
 
-**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI, since NovelAI has no video endpoint.
+**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI (or **Comfy Cloud (MiniMax H3)** via Comfy Credits), since NovelAI has no video endpoint.
+
+## Comfy Cloud (MiniMax H3)
+
+When your account holds paid Comfy Credits (`Settings > Cloud voice and video` or **Prompt Assistant** with a `ck_...` API key), **Target GPU** in the Generate footer includes **Comfy Cloud (MiniMax H3)** and runs even if local ComfyUI is offline.
+
+- **Cloud model** picks between **MiniMax H3** (`768P` / `2K`, 4-15 s), **MiniMax H3 Max** (`480P` / `768P`, 5-15 s), **MiniMax H3 Max Turbo** (`480P` / `768P`, 5-15 s, First / Last Frame only), and **Comfy Cloud H3 [Beta]** (`480p` / `720p`, 5-15 s, First / Last Frame only), with a matching **Resolution** selector and an inline cost estimate beside Generate.
+- **Reference Images** with **MiniMax H3** or **MiniMax H3 Max** can cite uploaded images in the prompt as `@Image1`, `@Image2`, ...
+- Local VRAM warnings, pixel budget, draft previews, Turbo LoRAs, TeaCache, and RIFE interpolation are hidden while targeting Comfy Cloud, and finished clips stream straight into the preview and gallery.
 
 ## Models
 

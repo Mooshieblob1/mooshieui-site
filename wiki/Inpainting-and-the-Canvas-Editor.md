@@ -7,7 +7,7 @@ Inpainting mode lets you edit parts of an image using a built-in canvas instead 
 The canvas editor is a full multi-layer editor:
 
 - **Tools** - Brush (B), Eraser (E), Rectangle (U), Lasso (Q), Eyedropper (I), Move (V), and Pan (H), selected from the canvas toolbar. Hold Alt to quick-pick a color with the eyedropper; releasing Alt returns to your previous tool.
-- **Draw mode** - in inpainting mode the toolbar has an Inpaint Mask / Regular Inpaint toggle that decides whether your strokes paint the mask or paint regular pixels. Switching from an existing image starts in Inpaint Mask mode; strokes painted on regular layers in Regular Inpaint mode are composited over the base image when you generate.
+- **Draw mode** - in inpainting mode the toolbar has an **Inpaint Mask** / **Regular Inpaint** toggle (hover for each mode's tooltip) that decides whether your strokes mark areas for regeneration on the mask layer or paint colored guidance strokes onto the image. Switching from an existing image starts in **Inpaint Mask** mode; strokes painted on regular layers in **Regular Inpaint** mode are composited over the base image before masking when you generate.
 - **Layer panel** - layers are grouped into Inpaint Masks and Layers, each collapsible with a count badge and its own add button. Every row shows a live thumbnail, an enable toggle, and a lock, and you can reorder, duplicate, delete, or double-click to rename. The selected layer gets an opacity slider.
 - **Dimensions** - the canvas auto-syncs its size with your generation settings. Loading an image into inpainting (**Send to inpaint** from the gallery, drop, browse, or paste) sets the canvas and the generation size to the image instead, so the mask matches it pixel for pixel. Very large images are scaled down to a 4 megapixel cap first.
 - **Live preview** - the in-progress generation is shown as an overlay on the canvas.
@@ -17,7 +17,7 @@ The canvas editor is a full multi-layer editor:
 
 Paint a mask over the area you want to regenerate, using the brush, the Rectangle tool, or the Lasso for a freehand selection. Denoise strength (0 to 1) controls how much the masked area changes.
 
-With NovelAI selected, **Image settings** replaces the ComfyUI denoise slider under the image upload: **Strength** (0.01 to 1.00, default 1.00), **Focused inpainting** (crops and upscales small masked regions to ~1 MP and blends them back), and **Keep the area outside the mask** (feathered composite over the untouched original). **Noise** is only shown in img2img, as NovelAI inpainting keeps added noise at zero. See [[NovelAI Backend]] for model-specific inpainting behavior.
+With NovelAI selected, **Image settings** replaces the ComfyUI denoise slider under the image upload: **Strength** (0.01 to 1.00, default 1.00), **Focused inpainting** (automatically crops with padding around your painted mask, upscales to ~1 MP for crisp small edits, then blends back), and **Keep the area outside the mask** (feathered composite over the untouched original). **Noise** is only shown in img2img, as NovelAI inpainting keeps added noise at zero. See [[NovelAI Backend]] for model-specific inpainting behavior.
 
 While you are painting, the mask stays visible. Once a result finishes it hides so you can see the clean output, and it comes back automatically during a re-roll or as soon as you paint more mask.
 

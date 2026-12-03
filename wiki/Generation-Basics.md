@@ -26,7 +26,7 @@ On desktop the Generate page is split into rounded cards: a left panel, a right 
 - **Resizing**: drag the gap between two cards to resize them. The small button in the middle of each gap hides or shows that side.
 - **Preview**: the preview takes the shape of the image or video it shows (or of the size you set, before there is one) and fills the free space.
 - **Bottom drawer**: the button at the right of the drawer's tab row collapses it to just the tab row. Click any tab to open it again. Image modes and Video each keep their own drawer height and collapsed state.
-- **Generate footer**: pinned under the left panel. It shows the Anlas row when a NovelAI model is selected, a compact **Target GPU** picker (**Auto (Local)** by default) when at least one remote or on-demand GPU worker is enabled in **Settings > GPU Workers**, a batch stepper (1 to 8, the same value as **Batch size**), a Stop button while generating (click skips the current image, right-click cancels all), and the Generate button with the estimated Anlas cost inside it.
+- **Generate footer**: pinned under the left panel. It shows the Anlas row when a NovelAI model is selected, a compact **Target GPU** picker (**Auto (Local)** by default) when at least one remote/on-demand GPU worker is enabled in **Settings > GPU Workers** or when **Comfy Cloud (MiniMax H3)** is unlocked in Video mode via paid Comfy Credits, a batch stepper (1 to 8, the same value as **Batch size**), a Stop button while generating (click skips the current image, right-click cancels all), and the Generate button with the estimated cost inside it.
 
 ## Settings tabs
 
@@ -34,7 +34,7 @@ The generate page supports multiple independent settings tabs. The tab strip sit
 
 **New tab** opens a copy of the current settings. Each tab keeps its own prompt, model, sampler, steps, resolution and generation mode. What stays shared across all tabs: the queue, gallery, canvas input image and app-wide preferences (output format, notifications, autosave directories). Tabs are remembered across restarts.
 
-Each tab keeps its own last image in the preview, so switching tabs switches the preview too. An image that finishes in a background tab waits there instead of replacing what you are looking at.
+Each tab keeps its own last image in the preview, so switching tabs switches the preview too. An image that finishes in a background tab waits there instead of replacing what you are looking at. With two or more tabs open, right-clicking the preview or a session strip image offers **Send to tab** to route that image into another tab's input without changing its prompt, artist mix, or sampler settings (target tabs in **Inpainting** or **Outpaint** keep their mode; other tabs switch to **Img2Img**).
 
 **Profiles** saves the current tab's settings under a name. Pick a profile to open it in a new tab, or use **Load into this tab** to apply it over the current one. Saving under an existing name updates that profile. Profiles only hold tab settings, so app-wide preferences stay as they are, and in browser mode they sync per user.
 
