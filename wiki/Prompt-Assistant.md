@@ -90,7 +90,7 @@ If you'd rather not use the bundled local model, turn on **External LLM endpoint
 - **xAI (Grok)**
 - **xAI (Grok, SuperGrok sign-in)**
 - **OpenRouter**
-- **Comfy Credits (Partner LLM)** (unlocked once your saved `ck_...` key holds paid Comfy Credits; reads model suggestions from ComfyUI's `nodes_openrouter.py` when present with built-in fallbacks, shows live balance status, and surfaces HTTP 402/409/429 recovery links)
+- **Comfy Credits (Partner LLM)** (unlocked once your saved `comfyui-...` key holds paid Comfy Credits; reads model suggestions from ComfyUI's `nodes_openrouter.py` when present with built-in fallbacks, shows live balance status, and surfaces HTTP 402/409/429 recovery links)
 - **Nous Research**
 - **Self-hosted (OpenAI-compatible)** for LM Studio, Ollama, vLLM, and anything else that speaks the OpenAI chat API.
 
@@ -124,9 +124,9 @@ See the [account sign-in guide](https://github.com/Mooshieblob1/MooshieUI/blob/m
 
 ### Model
 
-**Model** is a free-text field with suggestions. **Load models** asks the endpoint for its model list and fills the suggestions; endpoints that do not publish a list still work if you type the model id yourself.
+**Model** is a searchable combobox with a **Show available models** toggle and **Load models** button. Clicking either opens the full loaded model list (with count badge and empty/error feedback), while typing filters the list; endpoints that do not publish a model list still work if you type the id yourself.
 
-Switching provider clears the stored key and resets the base URL and model to that provider's defaults, so keys never travel from one provider to another. Signing out clears the stored token along with it.
+Each provider keeps its own saved API key or sign-in session, base URL, model, and fallback models in isolated per-provider storage when you switch providers (configured providers show a checkmark in the **Provider** list). Keys never travel from one provider to another, and **Clear** or **Sign out** removes only that provider's saved credential.
 
 Reference images in the Enhance window need a model that can see images: a vision-capable model on an external provider, or a local vision model such as **Qwen3-VL 4B Instruct**.
 
@@ -138,7 +138,7 @@ On Anthropic and OpenRouter Anthropic models, NovelAI V5 Enhance also enables ep
 
 ### Fallback models
 
-For API-key providers, **Fallback models** lists up to 4 more models on the same provider, separated by commas. They are tried in order when the model above times out, is rate limited or its server fails. A refusal (bad key, missing model, content policy) is not retried on another model. Switching provider clears the list. Sign-in companions (ChatGPT, Gemini) do not show it.
+For API-key providers, **Fallback models** lists up to 4 more models on the same provider, separated by commas. They are tried in order when the model above times out, is rate limited or its server fails. A refusal (bad key, missing model, content policy) is not retried on another model. Each provider remembers its own fallback list across switches. Sign-in companions (ChatGPT, Gemini) do not show it.
 
 **Fall back to the local model** goes one step further: when the provider cannot answer at all, an installed local writing model answers instead (never DanTagGen), without the reference images.
 
