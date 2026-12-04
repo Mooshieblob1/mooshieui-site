@@ -122,7 +122,7 @@ Click **Connect Colab GPU** to pair a paid Google Colab runtime (Colab Pro, Pro+
 ## Paths (admin)
 
 - **Data Location** and **Move Installation to New Location** - moves the runtime and its data (about 5 to 10 GB) to another folder. ComfyUI is stopped while it copies, and the app needs a restart afterwards.
-- **Rerun Setup Wizard** - reopens first-run setup to pick a different GPU or reinstall ComfyUI and PyTorch.
+- **Rerun Setup Wizard** - reopens first-run setup to pick a different GPU or reinstall ComfyUI and PyTorch. If the local ComfyUI folder is missing, MooshieUI clears any stale setup marker and reopens setup automatically at launch.
 - **ComfyUI Installation** and **Python Virtual Environment** - the folders the managed ComfyUI runs from.
 - **Shared Model Directories** - point MooshieUI at a models folder from another tool (ComfyUI, A1111, Forge). Subfolders such as `checkpoints/`, `loras/` and `vae/` are picked up automatically, and **Auto-Detect** scans for folders from other AI tools.
 - **Extra CLI Arguments** - extra arguments passed to ComfyUI when it launches, for example `--force-channels-last`. ComfyUI removed `--directml` in v0.46.0, so MooshieUI blocks launching with `--directml` and prompts you to use CUDA, ROCm, XPU, MPS or `--cpu` instead.
