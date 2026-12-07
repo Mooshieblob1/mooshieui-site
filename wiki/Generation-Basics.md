@@ -91,10 +91,9 @@ The Generate button shows the progress (for example "Generating 3/10"), and the 
 ## Dimension controls
 
 - **Aspect ratio presets** - 1:1, 4:3, 3:2, 16:9, 21:9, 3:4, 2:3, 9:16 on every backend. Any ratio can be typed; NovelAI and SDXL-family models (`sdxl`, `illustrious`, `pony`, `mugen`) snap presets to standard 64 px training buckets (for example 1216x832 for 3:2 at 1024 px), while other models use an 8 px grid.
-- **Custom aspect ratio** - enter any width/height; the ratio is maintained when you adjust resolution.
+- **Custom aspect ratio & swap** - click the **Result** row (or **Pixel budget** in comic mode) to open the custom width/height aspect ratio inputs, one-click width/height swap button, and numeric resolution input; the ratio is maintained when you adjust resolution.
 - **Loaded images set the aspect ratio, not the pixel size** - browsing, dropping or pasting an image into img2img, and dropping an image for a metadata import, adopt the image's shape as the aspect ratio at your current side length, exactly as clicking that preset would. The ratio is reduced and snapped to the nearest preset within a small tolerance, so a 1216x832 image reads 3 : 2, and a 1024x1536 image at a 1024 side becomes 832x1216 rather than 1024x1536. The source is fitted to that size when you generate. Two exceptions: dropping an image directly onto the Dimensions section applies its size, and inpainting sizes the canvas to the image so the mask matches it. A locked resolution ignores the image entirely.
-- **Swap dimensions** - one-click width/height swap.
-- **Resolution slider** - 64px to 2048px, dimensions computed from your aspect ratio.
+- **Resolution** - quick side-length presets (`512`, `768`, `1024`, `1536`, `2048`) compute dimensions from your aspect ratio, with exact numeric values (64 px to 2048 px) available inside the **Result** / **Pixel budget** panel.
 - **Lock resolution** - toggle next to the resolution controls. Switching checkpoints normally resets width/height to that model's default resolution; enabling the lock keeps your current dimensions fixed through model swaps, the Anima minimum size at generate time, and image edit reference uploads.
 - **Self-correction** - shown when a SenseNova U1.6 model is selected; reviews generated output and refines text or layout errors across up to five passes.
 

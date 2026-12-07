@@ -87,13 +87,13 @@ Supported forms:
 
 Blend and swap operators are intentionally not translated.
 
-**Weight buttons:** with the clickable overlay on (see Autocomplete below), the +/- buttons nudge a tag's weight by 0.05 in place, keeping whatever syntax you used. An A1111 tag stays A1111, a `1.2::tag::` stays that form, an InvokeAI `(tag)1.2` stays InvokeAI, and a plain tag gets wrapped in A1111 syntax. Landing exactly on 1.0 collapses back to the bare tag. Emphasis-mark forms (`(tag)++`, `{tag}`) are recognized but not numerically nudged, so the buttons grey out for them.
+**Weight buttons:** selecting text in a prompt box reveals the contextual bar below the box with `+0.05`, `-0.05`, `{}`, `[]`, and **Related**. With the clickable overlay on (see Autocomplete below), `+0.05` / `-0.05` nudge a tag's weight in place, keeping whatever syntax you used. An A1111 tag stays A1111, a `1.2::tag::` stays that form, an InvokeAI `(tag)1.2` stays InvokeAI, and a plain tag gets wrapped in A1111 syntax. Landing exactly on 1.0 collapses back to the bare tag. Emphasis-mark forms (`(tag)++`, `{tag}`) are recognized but not numerically nudged, so the weight buttons grey out for them.
 
 ## Combined prompt view
 
 By default the positive and negative prompts sit in two separate boxes. A small split-pane toggle at the right end of the prompt action row, next to the **Regional prompt** button, switches to a **combined view**: a single box with a **Positive / Negative** tab switcher above it, in the style of NovelAI. (On the combined view's Negative tab that row is hidden, so the toggle sits in the prompt header instead.) The toggle's tooltip reads "Switch to combined prompt view" and flips to "Switch to split prompt view" to go back. Your choice is remembered between sessions.
 
-Both views drive the same two prompts underneath, so token counts, autocomplete, weighting, spell check, presets, and additive blocks all behave identically, and generation output is unchanged. In combined view the quality, style, preset, and artist badges stay visible on both tabs, and the Negative tab shows a small marker when the current model ignores the negative prompt.
+Both views drive the same two prompts underneath, so token counts, autocomplete, weighting, spell check, presets, and additive blocks all behave identically, and generation output is unchanged. In combined view, active modifiers remain visible under the **Active** button in the prompt header (clicking opens a popover listing all active modifiers) on both tabs, and the Negative tab shows a small marker when the current model ignores the negative prompt.
 
 ## Additive prompt blocks
 
@@ -160,7 +160,7 @@ Presets can be imported/exported as `.txt` files and sync across browser session
 
 ## Related tags
 
-Select a tag in a prompt box (click it or highlight it) and press **Related** in the prompt toolbar. A panel lists tags that go with it:
+Select a tag in a prompt box (click it or highlight it) and press **Related** in the contextual bar below the prompt box. A panel lists tags that go with it:
 
 - **Danbooru:** tags that often appear with it, coloured by category like the autocomplete list. Only the tag itself is sent to Danbooru.
 - **Your gallery:** tags that appear with it in your own saved prompts, with how many images held it. This works offline.

@@ -83,7 +83,7 @@ MooshieUI v2.3.6 adds **Refresh gallery** to the toolbar. Use it after adding, r
 
 ## Save format
 
-**Format** in the sampler settings picks how generated images are written to disk.
+**Format** inside the collapsible **Output** row in the sampler settings (alongside **Bit Depth** and **Watermark**) picks how generated images are written to disk.
 
 | Format | Notes |
 |--------|-------|
@@ -127,7 +127,7 @@ Only LoRAs present in the connected server's loaded model list are restored. Mis
 Text chunks and stealth alpha are lost when a site re-encodes an image, it is resized, or someone screenshots it. Two invisible layers let a stripped copy find its gallery record, which still holds every setting.
 
 - **Fingerprint** (always on, no setting): every gallery save stores a perceptual hash in the gallery index. Nothing in the image file changes.
-- **Watermark** (off by default): the **Watermark** Off/On chips in the sampler settings hide an invisible ID in the pixels of every saved image, with no visible change. The first use downloads about 65 MB. NovelAI PNGs, 16-bit images, videos, images under 256 px and JXL saves are not marked.
+- **Watermark** (off by default): the **Watermark** Off/On toggle under **Output** in the sampler settings hides an invisible ID in the pixels of every saved image, with no visible change. The first use downloads about 65 MB. NovelAI PNGs, 16-bit images, videos, images under 256 px and JXL saves are not marked.
 
 When you drop or open an image with no metadata of its own, MooshieUI reads the watermark, then looks for the closest fingerprint among the images in your own gallery folder, and restores that image's settings. The toast says **Restored ... from the watermark** or **Restored ... from a gallery match**. A MooshieUI watermark with no record in your gallery shows **Made with MooshieUI, but not in your gallery**.
 
