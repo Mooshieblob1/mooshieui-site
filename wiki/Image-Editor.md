@@ -23,6 +23,7 @@ The editor opens full screen. Layout and shortcuts follow Photoshop: tools on th
 | Eyedropper | I | Or Alt+click with the brush. |
 | Rectangular marquee | M | Ctrl+A selects all, Ctrl+D deselects, Ctrl+Shift+I inverts. |
 | Lasso | L | Freehand selection. |
+| Magic Select | W | SAM3 point/prompt object masking (`+` / `-` points, optional text prompt, **Threshold**, **Detect**, **Invert**, **Add Layer Mask**). |
 | Text | T | Click to place a line, type in the options bar, pick font, size, bold, italic and colour. |
 
 A selection limits the brush, eraser, clone stamp, Fill (Alt+Backspace) and Clear (Delete). The selection bar also includes **Move / Resize** (Ctrl+Shift+J, cuts the selection to a new layer and switches to **Move / Resize (V)**) and **Copy to layer** (Ctrl+J, copies the selection to a new layer). Adjustments always apply to the whole image.
@@ -52,6 +53,7 @@ Adjustments are non-destructive until you save. Double-click a slider to reset i
 - Undo (Ctrl+Z) and redo (Ctrl+Shift+Z or Ctrl+Y) go back 30 steps. Very large images keep fewer steps, since each paint stroke keeps a copy of its layer.
 - **Save to gallery** (Ctrl+S) adds a new gallery item. The original is never overwritten.
 - **Save as file** (Ctrl+Shift+S) writes a PNG with the same metadata embedded.
+- **Send to** sends the flattened result straight back to **Generate** under **Image to Image**, **Inpaint**, or **ControlNet**.
 - Closing with unsaved changes asks **Discard changes?** first.
 
 ## NovelAI images

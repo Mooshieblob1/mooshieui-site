@@ -17,19 +17,19 @@ MooshieUI is a beginner-friendly interface for image, video, music and 3D genera
 ## Features by area
 
 - [[NovelAI Backend]] - personal API keys, characters/references, face detailing, Director Tools, Enhance and Anlas estimates
-- [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
-- [[Music Generation]] - YuE2 songs, lyric writing, playlists, shared playback and manual lyric timing
+- [[Video Generation]] - MiniMax H3, LTX-2.5, Wan 2.2 and Comfy Cloud video, shot timeline, player and export
+- [[Music Generation]] - YuE2, ACE-Step 1.5, MiniMax Music 3 and Comfy Cloud songs, lyric writing, playlists and playback
 - [[Anime Scenes]] - voiced, lip-synced character clips through ElevenLabs and fal.ai with your own keys
 - [[Comic Pages]] - multi-page comic and doujin builder with Grid/Freeform layouts, continuity checks and CBZ/PDF export
 - [[Image to 3D]] (experimental) - turn one image into a textured mesh (Pixal3D) or a Gaussian splat (Idol)
-- [[Image Edit Mode]] - Qwen Image Edit/Edit Plus, Flux.1 Kontext, FLUX 3 Klein and Anima ReStyler
+- [[Image Edit Mode]] - Qwen Image Edit/Edit Plus, Flux.1 Kontext, FLUX 3 Klein, HiDream-O1, Ming-Image 0.2 and Anima ReStyler
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance, style reference and txt2img guide image
-- [[Inpainting and the Canvas Editor]] - multi-layer canvas, mask painting, staging strip
+- [[Inpainting and the Canvas Editor]] - multi-layer canvas, SAM3 Magic Select, mask painting, staging strip
 - [[Compare Grid]] - XYZ-style parameter sweeps with stitched output
 - [[Image Comparison]] - A/B viewer with slider, fade, difference and side-by-side modes
-- [[Models and the Model Hub]] - smart model detection, CivitAI/HuggingFace browser, model manager
-- [[Gallery and Metadata]] - image/video saving, PNG/JXL/WebP and NovelAI metadata, drag-drop remix
+- [[Models and the Model Hub]] - smart model detection, custom categories, CivitAI/Hugging Face browser, model manager
+- [[Gallery and Metadata]] - image/video saving, CLIP semantic search, 2D image map, PNG/JXL/WebP and NovelAI metadata, drag-drop remix
 - [[Image Tagger]] - dedicated Tagger tab with WD v3, PixAI v0.9/v1.0, Animetimm, Camie v2, OppaiOracle, Kaloscope 3.0 and batch export
 - [[Server, LAN and Multi-User]] - hosting MooshieUI for phones and other machines, roles and auth
 - [[Settings and Accessibility]] - categorized Settings, themes, notifications, retention, 12 languages and accessibility

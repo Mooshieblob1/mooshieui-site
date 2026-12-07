@@ -1,6 +1,6 @@
 # Video Generation
 
-In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Video runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
+In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Locally, **Local Engine** lets you choose **MiniMax H3**, **LTX-2.5**, or **Wan 2.2** (or target **Comfy Cloud (Partner Nodes)** via paid Comfy Credits): you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
 
 **Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI (or **Comfy Cloud (Partner Nodes)** via Comfy Credits), since NovelAI has no video endpoint.
 
@@ -18,7 +18,11 @@ When your account holds paid Comfy Credits (`Settings > Cloud voice and video` o
 
 ## Models
 
-Video mode does not use your image checkpoints. Each quality tier is a stack of five files: a diffusion model for **First / Last Frame**, a separate diffusion model for **Reference Images**, a shared text encoder, and two shared VAEs. Pick a tier under **Models** and MooshieUI lists all five, tags whichever diffusion model matches your current workflow as "in use", and downloads whatever is missing.
+Video mode does not use your image checkpoints. Pick your local architecture with the **Local Engine** selector (**MiniMax H3**, **LTX-2.5**, or **Wan 2.2**).
+
+### MiniMax H3
+
+Each MiniMax H3 quality tier is a stack of five files: a diffusion model for **First / Last Frame**, a separate diffusion model for **Reference Images**, a shared text encoder, and two shared VAEs. Pick a tier under **Models** and MooshieUI lists all five, tags whichever diffusion model matches your current workflow as "in use", and downloads whatever is missing.
 
 | Tier | Size per diffusion file | Notes |
 |------|------|-------|
@@ -36,6 +40,21 @@ The native Reference Images workflow uses the audio VAE for final audio decoding
 Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between First / Last Frame and Reference Images later does not require a second download.
 
 The table lists diffusion weights only, not the full download or VRAM requirement. Preset stacks additionally share a roughly 15.7 GB text encoder, 5.2 GB video VAE and 0.6 GB audio VAE; downloading both diffusion variants increases disk use again. The app lists each file and what is already installed. Video runs through ComfyUI, not NovelAI.
+
+### LTX-2.5
+
+**LTX-2.5** runs local text-to-video, image-to-video, and first/last-frame video with synchronized stereo audio at 24 fps, plus an optional **2-stage x2 spatial refinement** pass (samples Stage 1 at half resolution, then upscales 2x with **Latent Upscaler (2x)** in `models/latent_upscale_models` and runs a 3-step refine pass).
+
+- Preset stacks include ungated GGUF builds (**GGUF UD-Q4_K_XL (14 GB, ungated)** and **GGUF Q8_0 (22.8 GB, ungated)**) plus Lightricks Hugging Face stacks (**INT8 ConvRot**, **NVFP4**, and **BF16**), paired with the Gemma 4 text encoder, video VAE, and audio VAE.
+- Lightricks HF stacks require an HF access token in **Settings > Hugging Face** and accepting the model license on Hugging Face before downloading.
+- Keep CFG near `1.0` for distilled LTX-2.5 checkpoints, or around `3.0` for dev weights.
+
+### Wan 2.2
+
+**Wan 2.2** supports **14B T2V**, **14B I2V** (requires a First Frame image), and **TI2V-5B** (a compact single-stage 5B text/image-to-video model) using ungated Comfy-Org Wan 2.2 weights with SHA-256 verification.
+
+- With **14B T2V** or **14B I2V**, enabling **Dual-expert 14B (High + Low noise)** pairs a **High-noise expert model** and **Low-noise expert model** (16 fps), switching experts halfway through sampling, with separate **High-Noise LoRAs** and **Low-Noise LoRAs** stacks.
+- **Download 4-step LightX2V LoRAs** fetches the paired 4-step LightX2V speed LoRAs directly into your LoRAs directory.
 
 ## LoRAs
 

@@ -50,16 +50,16 @@ Assistants can build a full comic page with `create_comic`. Provide a `layout` t
 
 ## Generating music
 
-The `generate_music` tool makes a YuE2 song from a style, optional lyrics (leave them out for an instrumental) and a duration of up to 6 minutes, using the same backend as [[Music Generation]]. It needs no setup. Finished songs are saved as FLAC, with the planned ABC score, in the `music` folder in the app data folder. They do not appear in the Music page library.
+The `generate_music` tool creates a song locally across all three music engines using the same backend as [[Music Generation]]: `yue2` (default when installed, up to 360 seconds, with ABC `planning`/`score`), `ace_step_15` (up to 1000 seconds, supporting AIO checkpoints or split diffusion models with `bpm`, `timesignature`, `language`, `keyscale`, `generate_audio_codes`, and `dit_cfg`), and `minimax_music_3` (up to 360 seconds, with `dit_cfg`). Leave `lyrics` empty for an instrumental. It needs no saved setup: the backend auto-picks matching installed models, text encoders, and VAEs when omitted, and `list_models` with `category: music` reports engine node availability and installed files per engine. Finished songs are saved as FLAC in the `music` folder in the app data folder. They do not appear in the Music page library.
 
 ## Tools
 
 | Tool | What it does |
 |------|--------------|
 | `get_status` | ComfyUI status and GPUs, queue length, recent image and music jobs, and the saved setups |
-| `list_models` | Installed checkpoints, diffusion models, LoRAs, or YuE2 music checkpoints |
+| `list_models` | Installed checkpoints, diffusion models, LoRAs, upscale models, or local music models/encoders/VAEs (`category: music`) |
 | `generate_image` | txt2img from a model's setup, with optional overrides. Supports NovelAI (Opus free window), wildcards, saved characters, styles and chunks by name |
-| `generate_music` | A YuE2 song from a style, lyrics and duration |
+| `generate_music` | A local song (`yue2`, `ace_step_15`, or `minimax_music_3`) from `style`, optional `lyrics`, duration, and engine options |
 | `create_comic` | Lay out a comic page, generate every panel and assemble it |
 | `redo_comic_panels` | Remake specific panels of a finished comic page |
 | `get_job` | Status and results of an image, comic or music job |

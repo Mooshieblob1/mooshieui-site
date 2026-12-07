@@ -2,9 +2,9 @@
 
 ## Smart model detection and architecture presets
 
-MooshieUI recognizes a broad set of model architectures and auto-applies an optimal sampler, scheduler, steps, CFG, and resolution for each. Families include (among others): SD 1.5, SD 2.x, SDXL, Illustrious/NoobAI, Pony Diffusion, SD3/SD3.5, the Flux family (Flux.1 Dev/Schnell/Krea, Flux 2 Klein variants and FLUX 3 Image Klein), MOSS-Image, Chroma, Z-Image, Wan, Qwen, Krea 2, Ideogram 4 (Flux2 VAE path), AuraFlow, PixArt, HunyuanDiT, Stable Cascade, Kolors, Ming-Image, Anima (COSMOS), Mugen (SDXL + Flux2 VAE), Nanosaur (1.2B DiT), and SenseNova U1.6 (8B MoT).
+MooshieUI recognizes a broad set of model architectures and auto-applies an optimal sampler, scheduler, steps, CFG, and resolution for each. Families include (among others): SD 1.5, SD 2.x, SDXL, Illustrious/NoobAI, Pony Diffusion, SD3/SD3.5, the Flux family (Flux.1 Dev/Schnell/Krea, Flux 2 Klein variants and FLUX 3 Image Klein), MOSS-Image, Chroma, Z-Image, Wan, Qwen, Krea 2, Ideogram 4 (Flux2 VAE path), AuraFlow, PixArt, HunyuanDiT, Stable Cascade, Kolors, Ming-Image 0.1 / 0.2, HiDream-O1 (Base & Dev), Anima (COSMOS), Mugen (SDXL + Flux2 VAE), Nanosaur (1.2B DiT), and SenseNova U1.6 (8B MoT).
 
-The instruction-editing families (Qwen Image Edit, Qwen Image Edit Plus, Flux.1 Kontext, Flux.2 Klein, FLUX 3 Klein, MiniMax-H3-Image, MOSS-Image, Ming-Image Design and SenseNova U1.6) are detected too, and unlock [[Image Edit Mode]] when loaded.
+The instruction-editing families (Qwen Image Edit, Qwen Image Edit Plus, Flux.1 Kontext, Flux.2 Klein, FLUX 3 Klein, MiniMax-H3-Image, MOSS-Image, Ming-Image Design (0.1 & 0.2), HiDream-O1, and SenseNova U1.6) are detected too, and unlock [[Image Edit Mode]] when loaded.
 
 Behavior worth knowing:
 
@@ -23,7 +23,7 @@ When the connection changes, previous server inventory and stale refresh results
 
 ## Misfiled models still load
 
-ComfyUI's own loaders only accept files from their own folder, so a diffusion model (unet or DiT only) dropped into the checkpoints folder, or a full checkpoint sitting in diffusion models, used to fail at generation time. MooshieUI now reads the weights to tell which kind a file really is, switches to the matching loader without asking, and loads the file by its full path. Misfiled models simply work, with nothing to move and no error to decipher.
+ComfyUI's own loaders only accept files from their own folder, so a diffusion model (unet or DiT only) dropped into the checkpoints folder, or a full checkpoint sitting in diffusion models, used to fail at generation time. MooshieUI now reads the weights to tell which kind a file really is, switches to the matching loader without asking, and loads the file by its full path. For split-only models placed in `checkpoints`, MooshieUI also shows a warning banner with a one-click **Move to Diffusion Models** button to move the file into `diffusion_models` cleanly.
 
 Quantized GGUF files are the exception, since their loader comes from a third-party node that takes no path. Keep those in the folder their category expects.
 
@@ -104,12 +104,12 @@ Wan 2.1 (1.3B and 14B), Wan 2.2 A14B and Wan 2.2 TI2V 5B generate stills with th
 
 Kolors runs through a loader node bundled with MooshieUI, so no third-party node pack is needed. It needs the Kolors UNet, the Kolors VAE and all shards of the ChatGLM3 text encoder; the Model Hub entry downloads the full set (about 17.8 GB). The tokenizer downloads once on first use. ControlNet is not available for Kolors.
 
-## Ming-Image 0.1
+## Ming-Image 0.1 and 0.2
 
-inclusionAI's Ming-Image comes as two models:
+inclusionAI's Ming-Image comes as 0.1 and 0.2 releases, each with two models:
 
-- **Ming-Image Design**: txt2img, img2img, inpainting and [[Image Edit Mode]] with up to 8 references. Defaults are 12 steps at CFG 1 and 2048x2048, so the negative prompt box is hidden. A **Transparent background** checkbox under Dimensions asks for a cut-out, and the PNG keeps its transparency. Upscaling, face fix and segment detail drop the alpha channel.
-- **Ming-Image Layer**: a separate checkpoint with its own text encoder.
+- **Ming-Image Design**: txt2img, img2img, inpainting and [[Image Edit Mode]] with up to 8 references. Defaults are 12 steps at CFG 1 and 2048x2048, so the negative prompt box is hidden. A **Transparent background** checkbox under Dimensions asks for a cut-out, and the PNG keeps its transparency. Upscaling, face fix and segment detail drop the alpha channel. Ming-Image 0.2 Design pairs with the 0.2 Ling-mini 2.0 text encoder.
+- **Ming-Image Layer**: a separate checkpoint that decomposes an image into transparent RGBA layers using its matching 0.1 or 0.2 Ling-mini 2.0 text encoder.
 
 ## MOSS-Image
 
@@ -120,6 +120,14 @@ The Model Hub quick links include **MOSS-Image INT8**, **MOSS-Image Base INT8** 
 ## SenseNova U1.6
 
 SenseNova U1.6 (8B MoT) runs txt2img and [[Image Edit Mode]] (up to 16 reference images) through ComfyUI v0.46.0+ core nodes without external encoders or extra node packs. All-in-one INT8 (~17.6 GB) and BF16 (~35.1 GB) checkpoints are available in the Model Hub (defaults: 50 steps, CFG 4, euler/simple, 2048x2048). Turn on **Self-correction** under Dimension controls to review the generated output and refine text or layout mistakes across up to five passes.
+
+## HiDream-O1
+
+HiDream-O1 (8B Pixel-level Unified Transformer) runs txt2img and [[Image Edit Mode]] (up to 10 reference images) natively through ComfyUI v0.45.0+ checkpoints (`EmptyHiDreamO1LatentImage` and `HiDreamO1ReferenceImages`) with no separate text encoder or VAE download:
+
+- **HiDream-O1 Dev**: defaults to 20 steps, CFG 1, `euler` / `simple`, 2048x2048.
+- **HiDream-O1 Base**: defaults to 30 steps, CFG 4, `euler` / `simple`, 2048x2048.
+- Recommended FP8 (~8.1 GB) and BF16 (~16.4 GB) downloads appear in the Model Hub.
 
 ## PixArt Sigma and PixArt Alpha
 
@@ -149,12 +157,19 @@ In managed local mode, a few curated checkpoints can auto-download on selection 
 
 Browse and download models from inside the app:
 
-- Filter by type (Checkpoint, LoRA, ControlNet, Upscaler, VAE, Textual Inversion), sort (Highest Rated, Most Downloaded, Newest), time period, architecture, and file format (SafeTensor, PickleTensor, GGUF, Diffusers, CoreML, ONNX, Other).
+- Filter by type (Checkpoint, LoRA, ControlNet, Upscaler, VAE, Textual Inversion, Text Encoder, Model Patches), sort (Highest Rated, Most Downloaded, Newest), time period, architecture, and file format (SafeTensor, PickleTensor, GGUF, Diffusers, CoreML, ONNX, Other).
 - Add a CivitAI API key for gated content.
 - **Open on CivitAI** opens the model's page. Mature models open on civitai.red, where CivitAI serves them; pasted civitai.red model links work too.
 - One-click download routes the file to the correct folder with a real-time progress bar. When a remote or Colab worker is configured, use the **Target GPU** selector (**Local (this PC)** by default) to download directly onto that worker instead of local disk.
 
-Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, the Qwen3-VL 4B FP8 encoder that Krea 2 uses, and Krea 2 - Wulver v0.5 FP8 (Turbo).
+Switch the source from **CivitAI** to **Hugging Face** to browse repositories live inside the app:
+
+- Use **Browse Popular**, **Search** (by query or pasted `owner/repo` / URL), or **Inspect Repo**, with sorting by **Downloads**, **Likes**, **Recent**, or **Trending**.
+- Open any repository to switch **Revision**, toggle between **List** and **Folder Tree** views, filter **Model files only**, and pick files with **Select missing** and **Download Selected**.
+- Pre-download SHA-256 deduplication marks already-present files as **Installed (hash match)** and skips re-downloading identical files across categories.
+- Add an **HF Token** in the Hugging Face modal (or in **Settings > Hugging Face**) for gated repositories, after accepting the model license via **Accept on Hugging Face**.
+
+Switch the source to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, the Qwen3-VL 4B FP8 encoder that Krea 2 uses, and Krea 2 - Wulver v0.5 FP8 (Turbo).
 
 ## CivitAI-enriched galleries
 
@@ -168,15 +183,20 @@ While the scan runs, a progress bar shows the current file being hashed ("Hashin
 
 Files that already have a cached `.civitai.info` sidecar are skipped by default. Once a scan has finished, the button label changes to **Re-scan all models**, which forces a fresh hash and lookup even for already-cached files. Use **Re-scan all models** if a model's CivitAI page was updated after your original scan. A **Dismiss** button closes the progress panel after the scan completes.
 
-## YuE2 music checkpoints
+## Music checkpoints and bundles
 
-Music has a separate **YuE2 checkpoint** selector under **Generation settings**. **Models and setup** offers the official INT8 (4.0 GB) and BF16 (7.8 GB) downloads, subject to the account's download permissions. These files go in `ComfyUI/models/checkpoints` and include the generator, text encoder and audio VAE. The weights have a non-commercial license. See [[Music Generation]] for runtime and hardware requirements.
+Music has its own engine and model selectors on the **Music** page, supporting **YuE2** checkpoints (`ComfyUI/models/checkpoints`), **ACE-Step 1.5** all-in-one checkpoints or split diffusion models + text encoders + audio VAE, and local **MiniMax Music 3** diffusion + text encoder + audio VAE weights. Native covers also use **SheetSage2** (`models/audio_encoders`, 1.39 GB). See [[Music Generation]] for downloads and requirements.
 
-Native covers also need **SheetSage2** under the separate **Audio encoder** selector. Its download is 1.39 GB and belongs in the transcription worker's `models/audio_encoders` folder. It is not a YuE2 checkpoint. See [[Music Generation]] for transcription and score review.
+## Custom model categories
+
+Use **Categories** / **Manage Categories...** in the model picker, LoRA drawer, or Model Manager to create colored categories (10-color palette) and assign them to checkpoints, diffusion models, and LoRAs via **Set Categories**.
+
+- Filter with **All**, **Uncategorized**, or any category pill, or type `@category` in model picker search and `<lora:` prompt autocomplete.
+- In Model Manager, multi-select models with checkboxes (**Select all**, **Clear**) to bulk-assign categories. Categories are stored in user preferences and included in account backups.
 
 ## Model manager
 
-In Settings you can manage local model files across categories (checkpoints, loras, vae, upscale, controlnet, embeddings, ultralytics, text encoders, diffusion models): search by filename, delete files, move files between configured directories or to a different category (for example a checkpoint into your diffusion models folder), and see total disk usage per category.
+In Settings you can manage local model files across categories (checkpoints, loras, vae, upscale, controlnet, embeddings, ultralytics, text encoders, diffusion models): search by filename, assign custom categories, delete files, move files between configured directories or to a different category (for example a checkpoint into your diffusion models folder), and see total disk usage per category.
 
 Switch between **List** and **Tree** view: List is a flat, sorted list, while Tree groups files by the folders they're stored in so large collections mirror your actual on-disk folder structure. You can create folders (**New Folder**) and move models into them.
 

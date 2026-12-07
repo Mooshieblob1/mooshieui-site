@@ -18,7 +18,8 @@ Image Edit needs a model trained for instruction editing. These families are sup
 | **Flux.1 Kontext** | 1 | Stock ComfyUI nodes |
 | **MiniMax-H3-Image** | up to 16 | Stock ComfyUI nodes (ComfyUI v0.45.0 or newer) |
 | **MOSS-Image** | 1 to 4 | Uses the MOSS-Image Edit LoRA, downloaded automatically |
-| **Ming-Image Design** | up to 8 | Stock ComfyUI nodes |
+| **Ming-Image Design** | up to 8 | Stock ComfyUI nodes (0.1 & 0.2 releases; 0.2 uses 0.2 Ling-mini 2.0 text encoder) |
+| **HiDream-O1** | up to 10 | Base and Dev checkpoints, stock ComfyUI nodes (ComfyUI v0.45.0 or newer) |
 | **SenseNova U1.6** | up to 16 | Stock ComfyUI nodes (ComfyUI v0.46.0 or newer); supports **Self-correction** |
 | **Krea 2** | 1 or 2 | Needs an edit LoRA; pick the method under Edit LoRA |
 | **Anima ReStyler** | 1 | Needs the Anima Edit LoRA |

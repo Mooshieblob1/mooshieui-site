@@ -1,24 +1,26 @@
 # Music Generation
 
-Open **Music**, then use **Create** to compose a song or **Library** to browse your saved tracks and playlists. Music uses YuE2 through ComfyUI (or cloud Partner models with paid Comfy Credits) and is available in the desktop, browser and mobile layouts.
+Open **Music**, then use **Create** to compose a song or **Library** to browse your saved tracks and playlists. Pick a local **Music engine** (**YuE2**, **ACE-Step 1.5**, or **MiniMax Music 3** through ComfyUI) or switch to **Comfy Cloud** with paid Comfy Credits, across desktop, browser, and mobile layouts.
 
 ## Models and setup
 
-With paid Comfy Credits, the **Checkpoint** selector also unlocks a **Comfy Credits (Partner Nodes)** group that runs without local ComfyUI and saves tracks as FLAC: **MiniMax Music 3 [Beta]** (10-240 s, supports lyrics) and **Sonilo Music 1.5** (10-360 s, style-only instrumental prompts).
+With paid Comfy Credits, the **Music engine** bar includes **Comfy Cloud** alongside the local engines so you can run Partner music models without local ComfyUI (**MiniMax Music 3 [Beta]**, 10-240 s with lyrics, and **Sonilo Music 1.5**, 10-360 s instrumental prompts), saving tracks as FLAC.
 
-Connect to ComfyUI, open **Generation settings**, then **Models and setup**. Choose **Download INT8 · 4.0 GB** or **Download BF16 · 7.8 GB**, then **Refresh** and select the **YuE2 checkpoint**. Downloads follow the account's model-download permissions. The official Comfy-Org checkpoints belong in `ComfyUI/models/checkpoints` and include the generator, text encoder and audio VAE.
+Connect to ComfyUI (v0.46.2 or newer for **ACE-Step 1.5** and **MiniMax Music 3**), open **Generation settings**, and configure the active local engine under **Models and setup**:
 
-If native YuE2 support is missing, a managed installation offers **Update and restart ComfyUI**. It moves the install to the ComfyUI release MooshieUI pins (v0.46.2). YuE2 is native from ComfyUI v0.36.0, and earlier releases do not contain the required music nodes. For a remote ComfyUI server, its operator must update and restart that server. Refresh Music after it reconnects.
+- **YuE2**: choose **Download INT8 · 4.0 GB** or **Download BF16 · 7.8 GB**, then **Refresh** and select the **YuE2 checkpoint** (`ComfyUI/models/checkpoints`). Weights use **CC BY-NC 4.0** ([official models and license](https://huggingface.co/Comfy-Org/YuE2)); BF16 baselines 24 GB NVIDIA VRAM, while INT8 has been tested on a 12 GB RTX 5070 (up to 360 s).
+- **ACE-Step 1.5**: supports up to 1000 seconds using either **All-in-one checkpoints** (**Download Turbo AIO · 9.3 GiB**) or **Split diffusion models** (**Download Split Turbo Bundle · 9.4 GiB**, plus optional **Download Qwen 4B Encoder · 7.8 GiB**) paired with **Text encoder 1** (`qwen_0.6b_ace15`), optional **Text encoder 2** (`qwen_1.7b_ace15` or `qwen_4b_ace15`), and **Audio VAE** (`ace_1.5_vae.safetensors`). Exposes **BPM**, **Key & scale**, **Time sig** (`2/4`, `3/4`, `4/4`, `6/4`), **Language**, **Generate audio codes**, and **DiT CFG** (default `1.0` for turbo).
+- **MiniMax Music 3 (local)**: runs a local diffusion model with **Text encoder** and **Audio VAE** (`minimax_music3_dav.safetensors`) and **DiT CFG** (default `1.7`). **Models and setup** offers **Download Local INT8 Bundle · 11.1 GiB** and **Download FP16 DiT · 4.6 GiB**.
 
-The official BF16 baseline is an NVIDIA GPU with 24 GB VRAM. INT8 generation has been tested on an RTX 5070 with 12 GB, including a 47.6-second song; this does not establish support for every GPU or longer arrangement. Apple Silicon music generation remains unqualified. The checkpoint weights use **CC BY-NC 4.0**, a non-commercial license. See the [official models and license](https://huggingface.co/Comfy-Org/YuE2).
+If native engine nodes are missing, a managed installation offers **Update and restart ComfyUI** to move to the ComfyUI release MooshieUI pins (v0.46.2). For a remote ComfyUI server, its operator must update and restart that server, then click refresh in Music. Downloads follow the account's model-download permissions. Apple Silicon music generation remains unqualified.
 
 ## Compose a song
 
 1. Enter an optional **Song title**.
 2. In **Style**, describe the genre, lyric language, mood, vocal delivery, instruments, groove, tempo and production sound.
 3. In **Lyrics**, put each sung phrase on its own line. Separate sections with labels such as `[verse]`, `[chorus]` and `[bridge]`. **Add verse** and **Add chorus** insert section labels. Keep musical instructions in Style.
-4. Set **Max length** from 1 to 360 seconds. This is a cutoff, so leave time for breaths, instrumental transitions and the ending. A song may finish before the limit, or be cut off when it reaches it.
-5. Open **Generation settings** to choose the checkpoint, steps, seed and **Score planning**. **Melody and chords** plans the full score; **Melody only** plans melody; **Off** skips score planning. An optional **ABC score** can replace automatic planning. Clear the score to use Off.
+4. Set **Max length** (up to 360 seconds for **YuE2** and **MiniMax Music 3**, or up to 1000 seconds for **ACE-Step 1.5**). This is a cutoff, so leave time for breaths, instrumental transitions and the ending. A song may finish before the limit, or be cut off when it reaches it.
+5. Open **Generation settings** to choose the model/encoders, steps, seed, **DiT CFG** (**ACE-Step 1.5** / **MiniMax Music 3**), or **Score planning** (**YuE2**: **Melody and chords**, **Melody only**, or **Off**, plus an optional **ABC score**). On **ACE-Step 1.5**, you can also set **BPM**, **Key & scale**, **Time sig**, **Language**, and **Generate audio codes**.
 6. Choose **Generate song**. The progress panel follows model loading, score writing, composition, rendering, decoding and FLAC saving. The first run can take longer while the model loads.
 
 Completed songs retain their generation settings. When a score is available, **Use this score and settings** loads it back into the composer. Review or clear an existing score when changing lyrics, since the new words may not fit it.

@@ -2,14 +2,14 @@
 
 ## ControlNet
 
-A full ControlNet panel ships in the generation UI. Two ways to use it:
+A full ControlNet panel ships in the generation UI. Pick guidance by intent first or choose files manually:
 
-- **Preset mode** - a grid of presets (Canny, Depth, OpenPose, LineArt, Scribble, Soft Edge, and more), filtered to what suits the active model family. In preset mode your reference image is preprocessed (for example edge detection) before being used as guidance.
-- **Custom mode** - pick the ControlNet model and preprocessor manually.
+- **Intent pills (type-first)** - pick **Pose**, **Depth**, **Edges**, **Line Art**, **Soft Edge**, **Tile / Detail**, or **Inpaint** to match a preprocessor and an installed ControlNet model for the active checkpoint architecture automatically. When no matching model is installed yet, the panel names a **Suggested model** with a download button.
+- **Preset and custom modes** - pick a specific preset or switch to custom model and preprocessor selection (`Custom node name...` supported). In preset mode your reference image is preprocessed (for example edge detection) before being used as guidance.
 
 Capabilities:
 
-- Reference image via upload, paste, or drag-and-drop.
+- Reference image via upload, paste, drag-and-drop, **Use as Control** in [[Gallery and Metadata]], or **Send to > ControlNet** in the [[Image Editor]].
 - Preprocessor preview so you can see the control map before generating.
 - Strength slider plus start% / end% timing sliders.
 - Auto-setup: missing ControlNet models are downloaded automatically, the `comfyui_controlnet_aux` preprocessor pack is cloned from GitHub, ComfyUI is restarted, and the install is verified. ControlNet setup failures do not block core generation.

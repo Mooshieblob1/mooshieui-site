@@ -71,6 +71,9 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 
   **Comfy Kitchen (INT8, Built-in)** uses ComfyUI's bundled `comfy-kitchen` package with no extra install (`--use-ck-attention`), and falls back to default SDPA on startup if `comfy_kitchen.int8_attention_is_available()` returns false. Picking **SageAttention** or **FlashAttention** installs the needed packages (on Windows the SageAttention options also pull in `triton-windows`), verifies they import, and asks you to restart ComfyUI for the change to take effect. If an install fails it is rolled back and your previous backend is kept, so a bad install never leaves ComfyUI unable to start. A status panel below the selector shows what is currently installed in the active venv (including `comfy-kitchen`) and your detected compute capability.
 - **Comfy Kitchen Triton backend** - passes `--enable-triton-backend` to ComfyUI to allow Triton JIT kernels in `comfy-kitchen` (off by default in ComfyUI). Requires Triton in the venv and a ComfyUI restart.
+- **Live Preview Method** - chooses how ComfyUI decodes intermediate previews while sampling: **Auto**, **Latent2RGB (Fast)**, **TAESD (Sharp)** (sharper with slight VRAM/compute cost), or **None**.
+- **Reserve VRAM (GB)** - passes `--reserve-vram` (0 = off, up to 64 GB) so ComfyUI leaves that much GPU memory free for the OS and other apps.
+- **Auto-restart on CUDA OOM** - automatically restarts a managed ComfyUI process when an out-of-memory error occurs (60-second cooldown).
 
 ## Gallery and account settings
 
@@ -82,6 +85,7 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 - **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`. **Detect artists (Kaloscope 3.0)** and **Detect saved characters** are both on by default for new installs (existing settings are kept); see [[Prompting Guide]].
 - **AI assistants (MCP)** turns on the local MCP server that lets AI assistants generate and search your gallery; see [[AI Assistants and MCP]].
 - **CivitAI** stores your optional API key and **CivitAI Proxy URL** (`http://`, `https://`, `socks5://`, or `socks5h://`, applied only to CivitAI API requests and CivitAI model downloads).
+- **Hugging Face** stores an optional read **Access Token** (**Save**, **Clear**) for gated Hugging Face repositories and authenticated downloads (stored write-only and never shown again).
 - **NovelAI** manages your saved API key and Anlas/Opus readout. Users and moderators use their own encrypted key; admins use the owner's key. See [[NovelAI Backend]].
 - **Cloud voice and video** stores ElevenLabs, fal.ai, and **Comfy Credits** (`comfyui-...`, shared per-user key at `api.comfy.org` for Prompt Assistant LLMs plus Partner image, video, and music models; unlocked once the account holds paid credit top-ups or Comfy Cloud subscriptions/invoices, with a **Refresh** button and live balance checks across Settings, Generate, and Music) API keys, one write-only field per provider. Builds up to v2.3.41 also show a Segmind field; nothing uses that key, and later builds only show it so a saved key can be cleared. A saved key is never shown again, and **Clear** removes it. On a server each account has its own encrypted keys; the owner's keys are never sent to any client.
 
