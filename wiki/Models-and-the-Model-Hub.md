@@ -44,20 +44,19 @@ Selecting a model shows what the file itself declares: the preview thumbnail sto
 
 Put `.gguf` diffusion models in your diffusion models folder and quantized encoders in `text_encoders/`. The model manager (below) handles both categories.
 
-## INT8-Fast quantized models
+## INT8 and ConvRot quantized models
 
-INT8 W8A8 and ConvRot builds (Flux 2, Flux 2 Klein, Z-Image, Chroma, Krea 2, Qwen-Image, Anima and Ideogram 4) need the ComfyUI-INT8-Fast loader rather than ComfyUI's core loader. It is NVIDIA-only.
+ComfyUI supports INT8 and INT8-ConvRot (`int8_tensorwise`) checkpoints natively through its standard model loader, so no separate custom node pack or loader toggle is needed.
 
-- Turn on **Use Split Model Components**, pick the INT8 file under **Diffusion Model**, then turn on the **INT8-Fast loader** toggle. **Enable ConvRot** underneath is on by default and should stay on for ConvRot files.
-- The node pack is not installed by default. The toggle shows **Install ComfyUI-INT8-Fast** the first time; installing restarts ComfyUI.
-- If a filename looks like an INT8 or ConvRot build while the toggle is off, MooshieUI points this out under the model picker. A generation that fails with `unknown quantization format for layer` is the same problem.
-- The toggle is disabled (greyed out) when the selected diffusion model is a `.gguf` file. The tooltip reads "Not available for .gguf models (already optimized)" to explain why. Use the GGUF loaders for those files instead.
+- Turn on **Use Split Model Components** and pick the INT8 file under **Diffusion Model** (or pick an all-in-one INT8 checkpoint directly). ComfyUI detects and runs the quantized layers automatically.
+- Older checkpoints saved before ComfyUI added native INT8 support (from the retired `ComfyUI-INT8-Fast` pack) lack `"format": "int8_tensorwise"` in their per-layer `.comfy_quant` metadata. MooshieUI's bundled compatibility shim upgrades those headers in memory on load so they work through ComfyUI's stock loader too. If an external ComfyUI server reports `Unknown quantization format for layer ...`, update MooshieUI's custom nodes on that server (or restart managed ComfyUI).
+- For `.gguf` files, ComfyUI-GGUF handles them automatically instead.
 
 ## FLUX 3 Image Klein
 
 FLUX 3 Image Klein comes as a distilled model and a Base model. Both are detected from BFL and community file names, CivitAI base model names and the file's own tensors, so a renamed file still gets the right preset: 16 steps at CFG 1 for distilled, 50 steps at CFG 3.5 for Base, Euler on simple. Klein needs the Qwen3-VL 4B text encoder (the same one Krea 2 uses) and the Flux 2 VAE. If either is missing it downloads on its own, and generating with a different encoder or VAE stops with a message naming the right one. Klein also works in [[Image Edit Mode]] with up to 10 references. It needs ComfyUI v0.41.0 or newer.
 
-The Model Hub quick links include **FLUX 3 Klein INT8 (HF access)** and **FLUX 3 Klein Base INT8 (HF access)**. These come from BFL's gated Hugging Face repo, so they need a Hugging Face token from an account that has accepted the FLUX license. ComfyUI loads these INT8 ConvRot files itself, so leave the INT8-Fast loader off for FLUX 3.
+The Model Hub quick links include **FLUX 3 Klein INT8 (HF access)** and **FLUX 3 Klein Base INT8 (HF access)**. These come from BFL's gated Hugging Face repo, so they need a Hugging Face token from an account that has accepted the FLUX license. ComfyUI loads these INT8 ConvRot files natively.
 
 ## MiniMax-H3-Image
 
@@ -115,7 +114,7 @@ inclusionAI's Ming-Image comes as 0.1 and 0.2 releases, each with two models:
 
 OpenMOSS's MOSS-Image comes as MOSS-Image (SFT) and MOSS-Image Base, for txt2img, img2img and [[Image Edit Mode]]. Both are detected from Comfy-Org and community file names, CivitAI base model names and the file's own tensors; only a `base` marker in the name selects Base, since both share the same tensors. The preset follows Comfy-Org's templates: 25 steps at CFG 2.5, er_sde on simple, 1024x1024, with the negative prompt kept on. MOSS-Image needs the Qwen3.5 9B text encoder and the Flux 2 VAE. If either is missing it downloads on its own, and generating with a different encoder or VAE stops with a message naming the right one. It needs ComfyUI v0.43.0 or newer, which the managed ComfyUI uses from v2.3.34.
 
-The Model Hub quick links include **MOSS-Image INT8**, **MOSS-Image Base INT8** and **Qwen3.5 9B W4A8 (MOSS-Image)**, from Comfy-Org's ungated repo. ComfyUI loads these INT8 files itself, so leave the INT8-Fast loader off for MOSS-Image.
+The Model Hub quick links include **MOSS-Image INT8**, **MOSS-Image Base INT8** and **Qwen3.5 9B W4A8 (MOSS-Image)**, from Comfy-Org's ungated repo. ComfyUI loads these INT8 files natively.
 
 ## SenseNova U1.6
 
