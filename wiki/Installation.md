@@ -23,7 +23,7 @@ On a slow connection the CUDA PyTorch download can take a long time. Since v2.3.
 
 While PyTorch downloads, the status line shows how much has arrived and the speed, and the last few installer lines show under the progress bar. If no data arrives for 90 seconds, setup says so and the log lists the usual causes (slow link, VPN, proxy, firewall, antivirus). Setup gives uv a 120 second network timeout and 6 retries unless you set `UV_HTTP_TIMEOUT` or `UV_HTTP_RETRIES` yourself. Before a fresh PyTorch install it checks free space and stops with a clear message when the install drive or uv's cache drive (C: by default on Windows) has under 6 GB free (2 GB for CPU and Metal).
 
-**Update ComfyUI** targets the version pinned by the app. An interrupted update remains retryable. If ComfyUI crashes at startup because its environment needs repair, use the error dialog's **Repair and restart** action to reinstall the dependencies for the installed version.
+**Update ComfyUI** targets the version pinned by the app. Interrupted updates show **Incomplete ComfyUI update** with a **Finish update** button in the sidebar version badge and **Settings > Performance**, and live update logs stream directly in the updater UI. If ComfyUI crashes at startup because its environment needs repair, the **ComfyUI failed to start** dialog offers **Repair & restart** to reinstall the dependencies for the installed version, **Technical details** with **Copy diagnostics**, and **Report this error**; the startup error banner's **Details** button reopens the dialog anytime.
 
 ### Music runtime
 
