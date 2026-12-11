@@ -21,6 +21,7 @@ Image Edit needs a model trained for instruction editing. These families are sup
 | **Ming-Image Design** | up to 8 | Stock ComfyUI nodes (0.1 & 0.2 releases; 0.2 uses 0.2 Ling-mini 2.0 text encoder) |
 | **HiDream-O1** | up to 10 | Base and Dev checkpoints, stock ComfyUI nodes (ComfyUI v0.45.0 or newer) |
 | **SenseNova U1.6** | up to 16 | Stock ComfyUI nodes (ComfyUI v0.46.0 or newer); supports **Self-correction** |
+| **Ideogram 4.6** | up to 10 | Stock ComfyUI nodes (ComfyUI v0.48.0 or newer); **Preserve unchanged areas** toggle |
 | **Krea 2** | 1 or 2 | Needs an edit LoRA; pick the method under Edit LoRA |
 | **Anima ReStyler** | 1 | Needs the Anima Edit LoRA |
 
@@ -34,7 +35,7 @@ Qwen Image Edit Plus taking three references is what makes it useful for combini
 
 If you switch to Image Edit while a model that cannot edit images is loaded, the panel warns you and asks for an edit-capable model. Load one from [[Models and the Model Hub]].
 
-With paid Comfy Credits, nine cloud Partner image models also work in **Image Edit** without local ComfyUI: **Nano Banana 2.1** (up to 14 reference images), **Nano Banana Pro** (up to 14), **FLUX 3 Image** (up to 10), **GPT Image 2.6** (up to 16), **Seedream 5.5** (up to 10), **Grok Image 2.0** (up to 3), **MiniMax H3 Image** (up to 16), **Qwen Image 3 Pro** (up to 3), and **Krea 3 Image** (up to 8).
+With paid Comfy Credits, eleven cloud Partner image models also work in **Image Edit** without local ComfyUI: **Nano Banana 2.1** (up to 14 reference images), **Nano Banana Pro** (up to 14), **Nano Banana 3** (up to 14), **FLUX 3 Image** (up to 10), **FLUX 3.1 Image** (up to 10), **GPT Image 2.6** (up to 16), **Seedream 5.5** (up to 10), **Grok Image 2.0** (up to 3), **MiniMax H3 Image** (up to 16), **Qwen Image 3 Pro** (up to 3), and **Krea 3 Image** (up to 8).
 
 ## Using it
 
@@ -58,6 +59,10 @@ Anima ReStyler adds two of its own:
 
 - **Reference strength** - how closely the output follows the reference image. 1.0 keeps the composition and details intact; lower it (try 0.5 to 0.8) to let the prompt and style change the image more.
 - **Drastic restyle** - runs the original ReStyler split-screen recipe, generating the reference and a blank canvas side by side and cropping the new half as the output. Much stronger style changes, at roughly twice the generation time.
+
+Ideogram 4.6 adds one toggle:
+
+- **Preserve unchanged areas** (on by default) - restores pixels that barely changed back to the unresized first reference image after decoding (`Ideogram46Snapback`), preventing background drift and restoring original dimensions.
 
 ## Krea 2 Image Edit
 

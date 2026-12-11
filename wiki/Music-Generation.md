@@ -12,7 +12,7 @@ Connect to ComfyUI (v0.46.2 or newer for **ACE-Step 1.5** and **MiniMax Music 3*
 - **ACE-Step 1.5**: supports up to 1000 seconds using either **All-in-one checkpoints** (**Download Turbo AIO · 9.3 GiB**) or **Split diffusion models** (**Download Split Turbo Bundle · 9.4 GiB**, plus optional **Download Qwen 4B Encoder · 7.8 GiB**) paired with **Text encoder 1** (`qwen_0.6b_ace15`), optional **Text encoder 2** (`qwen_1.7b_ace15` or `qwen_4b_ace15`), and **Audio VAE** (`ace_1.5_vae.safetensors`). Exposes **BPM**, **Key & scale**, **Time sig** (`2/4`, `3/4`, `4/4`, `6/4`), **Language**, **Generate audio codes**, and **DiT CFG** (default `1.0` for turbo).
 - **MiniMax Music 3 (local)**: runs a local diffusion model with **Text encoder** and **Audio VAE** (`minimax_music3_dav.safetensors`) and **DiT CFG** (default `1.7`). **Models and setup** offers **Download Local INT8 Bundle · 11.1 GiB** and **Download FP16 DiT · 4.6 GiB**.
 
-If native engine nodes are missing, a managed installation offers **Update and restart ComfyUI** to move to the ComfyUI release MooshieUI pins (v0.47.0). For a remote ComfyUI server, its operator must update and restart that server, then click refresh in Music. Downloads follow the account's model-download permissions. Apple Silicon music generation remains unqualified.
+If native engine nodes are missing, a managed installation offers **Update and restart ComfyUI** to move to the ComfyUI release MooshieUI pins (v0.48.2). For a remote ComfyUI server, its operator must update and restart that server, then click refresh in Music. Downloads follow the account's model-download permissions. Apple Silicon music generation remains unqualified.
 
 ## Compose a song
 

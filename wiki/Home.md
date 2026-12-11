@@ -17,7 +17,7 @@ MooshieUI is a beginner-friendly interface for image, video, music and 3D genera
 ## Features by area
 
 - [[NovelAI Backend]] - personal API keys, characters/references, face detailing, Director Tools, Enhance and Anlas estimates
-- [[Video Generation]] - MiniMax H3, LTX-2.5, Wan 2.2 and Comfy Cloud video, shot timeline, player and export
+- [[Video Generation]] - MiniMax H3, LTX-2.5, Wan 2.2, PAN 2 and Comfy Cloud video, shot timeline, player and export
 - [[Music Generation]] - YuE2, ACE-Step 1.5, MiniMax Music 3 and Comfy Cloud songs, lyric writing, playlists and playback
 - [[Anime Scenes]] - voiced, lip-synced character clips through ElevenLabs and fal.ai with your own keys
 - [[Comic Pages]] - multi-page comic and doujin builder with Grid/Freeform layouts, continuity checks and CBZ/PDF export
