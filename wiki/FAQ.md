@@ -49,6 +49,10 @@ Yes, for ComfyUI **Text to Image**. Set **Pause at step**, inspect the preview, 
 
 Check **Manual save mode** and the gallery retention setting. Manual mode requires **Save to Gallery**; otherwise the result is only held for review. User/moderator gallery items expire after seven days by default unless **Never auto-delete gallery images** is enabled; admin/root-gallery files are exempt. See [[Gallery and Metadata]].
 
+## How do I see why a generation or video failed?
+
+Click the **Logs** icon in the left sidebar (or press `Ctrl+Shift+L`) to open the live log drawer across **ComfyUI**, **App**, and **Console** tabs, and use the **Errors** toggle to focus on errors and Python tracebacks. If a run fails while you are away, a failure banner stays in the preview box with a **View logs** button, and the **Notification bell** keeps the error message in its history. You can also open the drawer with **Open Live Logs** or save a full report with **Export Diagnostic Logs** in Settings -> About.
+
 ## How do I report a bug?
 
 Click the bug icon in the left sidebar (just below the connection indicator) to open **Report a problem** any time. Add a note and submit, and your app version, OS, and recent logs are bundled and filed as a GitHub issue for you, no GitHub account required. Nothing is sent unless you submit. If a problem is upscale or generation related, running the affected action first so it's captured in the logs helps a lot. See the diagnostics notes in [[Settings and Accessibility]].

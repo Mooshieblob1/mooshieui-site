@@ -131,7 +131,7 @@ Two panel-level actions sit at the bottom: **Interrupt running** stops the activ
 - **Progress bar** (indigo for generation, emerald for the upscale pass).
 - **Cancel button** to interrupt any generation.
 
-A persistent **download banner** shows active downloads (models, ControlNet, LLM, etc.) with per-file speed and progress. A **notification bell** keeps a history of success/warning/error/info messages. On desktop, a collapsible **terminal log** panel streams live ComfyUI and app output.
+A persistent **download banner** shows active downloads (models, ControlNet, LLM, etc.) with per-file speed and progress. A **notification bell** keeps a history of success/warning/error/info messages (including failed or lost runs). If a generation fails while you are away, a dismissible error banner stays pinned in the preview area with a **View logs** button, and the **Logs** button (`Ctrl+Shift+L`) in the left sidebar opens a resizable live log drawer for ComfyUI, backend, and console output.
 
 ## Characters tab
 

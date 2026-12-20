@@ -148,7 +148,7 @@ Settings -> Notifications controls OS-level completion alerts.
 
 ## Diagnostics
 
-- **Terminal log** (desktop) - a collapsible, resizable panel streaming live ComfyUI and app output, with separate "comfyui" and "app" tabs.
-- **Notification bell** - keeps a history of success/warning/error/info messages with timestamps.
-- **Log export** - logs are captured in a ring buffer (alongside per-worker status with redacted URLs and worker stderr logs) and can be exported for bug reports.
+- **Logs** (`Ctrl+Shift+L`) - a collapsible, resizable log drawer available from the **Logs** button in the left sidebar, **Open Live Logs** under Settings -> About, the mobile **More** menu, or **View logs** on generation failure banners, toasts, and notifications (desktop and admin/moderator browser sessions). Streams live output across **ComfyUI** (both stdout and stderr), **App** (Rust backend logs), and **Console** (browser logs) tabs, with an **Errors** filter toggle that keeps full Python tracebacks intact, text filtering, `copy`, `export`, and `clear`. An unread red dot appears on the sidebar **Logs** icon when an error occurs while the drawer is closed.
+- **Notification bell** - keeps a history of success/warning/error/info messages with timestamps, including generation failures (**Generation failed**, **Generation lost**, and **Out of VRAM - restarting ComfyUI**) with a **View logs** button when opened.
+- **Export Diagnostic Logs** - available in Settings -> About (or `export` in the live log drawer) to save ComfyUI logs, system/GPU info, per-worker status with redacted URLs, and Rust/frontend logs for bug reports.
 - **Report a problem** - a bug icon in the left sidebar (below the connection indicator) opens a one-click report flow any time. Your note, app version, OS, and recent logs are bundled and filed as a GitHub issue for you, no GitHub account needed. Nothing is sent unless you choose to submit.

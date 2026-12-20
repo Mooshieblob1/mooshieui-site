@@ -4,7 +4,7 @@ How to write prompts for NovelAI Diffusion V5 and V4.5/V4 in MooshieUI. The prom
 
 ## The basics
 
-- **Tags, prose, or both.** NovelAI understands Danbooru-style tags and full sentences, and you can mix them. Tag suggestions in NovelAI's own site show how well the model knows a tag; MooshieUI's autocomplete draws on the Danbooru tag database (see [[Prompting Guide#autocomplete|Autocomplete]]).
+- **Tags, prose, or both.** NovelAI understands Danbooru-style tags and full sentences, and you can mix them. Tag suggestions in NovelAI's own site show how well the model knows a tag; MooshieUI's autocomplete draws on the Danbooru tag database (see [[Prompting Guide#autocomplete|Autocomplete]]). In NovelAI mode, autocomplete, related tags, spellcheck fixes, and artist tags keep bare parentheses (for example `alien (movie)` instead of `alien \(movie\)`), because NovelAI reads parentheses literally.
 - **Important things first.** Keep the subject and what matters most in the front half of the prompt. NovelAI's suggested order is `1boy, 1girl, characters, series, everything else`. On V3 and older, earlier tags weigh more; V4 and later are less sensitive to order, but the convention still helps.
 - **Mind the length.** Each model has a token limit, and MooshieUI shows a counter under every prompt box against it.
 
@@ -50,7 +50,7 @@ A bare `::` also closes any open braces, so `{{{{{rain ::` needs no counting. In
 
 **Negative emphasis** is NovelAI's targeted alternative to Undesired Content. `-1::hat ::` (or `-3::hat ::` for a stubborn hat) takes off a character's usual hat; `-1::monochrome ::` brings colour back; `-2.5::flat color ::` adds detail; `-1::simple background ::, location` gets characters out of a white void. Use Undesired Content for long lists of things to avoid, and negative emphasis for one concept at a time.
 
-**What MooshieUI converts.** You can write ComfyUI-style weights on NovelAI too. When the prompt is sent, `(tag:1.2)` becomes `1.2::tag::`, and weights of exactly 1.05 and 0.95 become `{tag}` and `[tag]`. NovelAI syntax such as `1.2::rain, night::` or `-1::hat::` is sent exactly as written, and prompts imported from NovelAI images keep their NovelAI syntax. Your prompt box keeps what you typed. See [[Prompting Guide#weighting-and-emphasis|Weighting and emphasis]] for every accepted form.
+**What MooshieUI converts.** You can write ComfyUI-style weights on NovelAI too. When the prompt is sent, `(tag:1.2)` becomes `1.2::tag::`, weights of exactly 1.05 and 0.95 become `{tag}` and `[tag]`, and balanced backslash-escaped parentheses like `alien \(movie\)` (for example from active Artist Styles or imported prompts) are unescaped to `alien (movie)` while unpaired kaomojis stay intact. NovelAI syntax such as `1.2::rain, night::` or `-1::hat::` is sent as written, and prompts imported from NovelAI images keep their NovelAI syntax. Your prompt box keeps what you typed. See [[Prompting Guide#weighting-and-emphasis|Weighting and emphasis]] for every accepted form.
 
 ## Quality tags and Undesired Content presets
 
