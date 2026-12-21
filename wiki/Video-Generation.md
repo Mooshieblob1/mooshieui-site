@@ -22,7 +22,7 @@ Video mode does not use your image checkpoints. Pick your local architecture wit
 
 ### MiniMax H3
 
-Each MiniMax H3 quality tier is a stack of five files: a diffusion model for **First / Last Frame**, a separate diffusion model for **Reference Images**, a shared text encoder, and two shared VAEs. Pick a tier under **Models** and MooshieUI lists all five, tags whichever diffusion model matches your current workflow as "in use", and downloads whatever is missing.
+Each MiniMax H3 quality tier is a stack of five files: a diffusion model for **First / Last Frame**, a separate diffusion model for **References**, a shared text encoder, and two shared VAEs. Pick a tier under **Models** and MooshieUI lists all five, tags whichever diffusion model matches your current workflow as "in use", and downloads whatever is missing.
 
 | Tier | Size per diffusion file | Notes |
 |------|------|-------|
@@ -35,9 +35,9 @@ Each MiniMax H3 quality tier is a stack of five files: a diffusion model for **F
 
 The **Custom** tier skips the presets and lets you pick every file yourself: the **Diffusion Model**, **Text Encoder**, **Video VAE** and **Audio VAE** from your local model folders, plus the **Turbo LoRA**, **Sampler** and **Scheduler**. `.gguf` diffusion models and text encoders are routed through the GGUF loaders automatically. Use it for community quantizations (W4A8 and similar) or a fine-tuned H3 that the preset tiers do not know about. While Turbo is on, a LightX2V or PDD turbo preset sets the **Turbo LoRA** file itself, so the picker is locked and names the preset; pick **Larryvrh v4** under **Turbo preset** to choose your own. With Turbo off the picker is never locked.
 
-The native Reference Images workflow uses the audio VAE for final audio decoding; it does not pass it into the reference-conditioning node.
+When **Use reference video audio** is off or no **Reference Videos** are attached, the native **References** workflow uses the audio VAE for final audio decoding only. When reference videos pass audio through, it also feeds the audio VAE into the reference-conditioning node to encode `<Audio 1>` to `<Audio 3>`.
 
-Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between First / Last Frame and Reference Images later does not require a second download.
+Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between **First / Last Frame** and **References** later does not require a second download.
 
 The table lists diffusion weights only, not the full download or VRAM requirement. Preset stacks additionally share a roughly 15.7 GB text encoder, 5.2 GB video VAE and 0.6 GB audio VAE; downloading both diffusion variants increases disk use again. The app lists each file and what is already installed. Video runs through ComfyUI, not NovelAI.
 
@@ -75,9 +75,11 @@ The **Workflow** selector picks the graph the clip runs through. Each workflow n
 | Workflow | What it takes |
 |----------|---------------|
 | **First / Last Frame** | Both frame slots are optional. Leave them empty for plain text to video, set only the first frame for image to video, or set both to interpolate between them. |
-| **Reference Images** | Up to 9 images describing subjects, style, or setting. At least one is required. |
+| **References** | Up to 9 images (`<Picture 1>` to `<Picture 9>`) and, locally, up to 3 **Reference Videos** (**Video 1** to **Video 3**, 2-15 s each, 64 MB upload limit, automatically resampled to 24 fps, referenced as `<Video 1>` to `<Video 3>`). At least one image or video is required. |
 
-Under First / Last Frame there is a **Use first frame as last frame** toggle, which sends the opening image to the closing slot so the clip ends where it started and loops cleanly. A last frame you uploaded separately is remembered and comes back when you turn the toggle off.
+Under **First / Last Frame** there is a **Use first frame as last frame** toggle, which sends the opening image to the closing slot so the clip ends where it started and loops cleanly. A last frame you uploaded separately is remembered and comes back when you turn the toggle off.
+
+Under **References**, **Use reference video audio** (enabled by default once a clip is attached) passes each reference video's soundtrack to H3 as `<Audio 1>` to `<Audio 3>`. Turn it off to let H3 generate fresh audio. (**Comfy Cloud (Partner Nodes)** still limits MiniMax H3 references to images only.)
 
 Every frame and reference slot has a **Choose from gallery** button next to the upload control, for pulling in an image you already generated instead of uploading a fresh file. It opens a picker over the gallery; frame slots take one image, reference slots let you pick as many as you have room for.
 
@@ -106,7 +108,7 @@ The **H3 prompt format** guide next to the prompt box explains the whole thing, 
 
 **Enhance for H3** above the prompt box opens the Enhance chat window, which writes the format for you with the [[Prompt Assistant]]. Describe the video you want, give feedback on the last answer, or tick **Include current prompt** and say what to change, such as "make the camera slowly push in" (the toggle resets after sending and turns back on automatically if you hand-edit the prompt after applying). With it ticked and the message box empty, it rewrites your current prompt into the H3 format. For image-to-video and first/last-frame clips the first frame goes along so the opening matches it, and **Reference images** can add more pictures to describe (external vision models or local vision models such as Qwen3-VL). Each answer shows the prompt in the chat until **Replace** applies it and closes the window; a result that misses part of the format, or a Live2D idle rewrite, is flagged on the answer.
 
-There are two formats. The standard format has 3 fields and covers ordinary text to video. The reference format has 6 sections and is what you want when you are feeding labelled inputs such as `<Subject 1>` or `<Picture 1>`, since it carries the summary, the per-input descriptions, and the retention strengths that say how closely each one should be followed.
+There are two formats. The standard format has 3 fields and covers ordinary text to video. The reference format has 6 sections and is what you want when you are feeding labelled inputs such as `<Subject 1>`, `<Picture 1>`, `<Video 1>`, or `<Audio 1>`, since it carries the summary, the per-input descriptions, and the retention strengths that say how closely each one should be followed.
 
 ## Timeline
 
