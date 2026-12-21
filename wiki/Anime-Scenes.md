@@ -12,7 +12,7 @@ You need an ElevenLabs key to start. Video needs a fal.ai key, and keyframes nee
 
 ## Character
 
-Give the character a name. **This character is a minor** turns on stricter safety rules: if a provider refuses something for this character, that refusal is final and is not retried, and the flag cannot be turned off afterwards to get around it. **New scene** clears the page.
+Give the character a name. **New scene** clears the page.
 
 Provider refusals are always shown as they are. MooshieUI never rewords a prompt to get past a provider's safety filter.
 
@@ -30,7 +30,7 @@ Under **Sound Effects (SFX v3)**, generate sound effects using your ElevenLabs k
 
 With a NovelAI key, each shot can get a NovelAI V4.5 keyframe made from the character image with Precise Reference. It keeps the character on model and the shot framed as described, lands in the gallery, and becomes that shot's reference image.
 
-Enter the **Character tags** (English, `1girl` first) or use **Copy from the character image**, then **Keyframe tags** per shot, and press **Make keyframe**. Precise Reference costs 5 Anlas per image even on Opus, and the button shows the estimate. For a minor, body-shape and revealing tags are removed and `nsfw` always goes in Undesired Content.
+Enter the **Character tags** (English, `1girl` first) or use **Copy from the character image**, then **Keyframe tags** per shot, and press **Make keyframe**. Precise Reference costs 5 Anlas per image even on Opus, and the button shows the estimate.
 
 ## Video
 
