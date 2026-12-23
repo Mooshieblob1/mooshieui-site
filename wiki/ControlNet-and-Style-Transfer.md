@@ -40,7 +40,7 @@ The **Style Transfer** panel uses RFInversion through ComfyUi-Untwisting-RoPE an
 | Flux.1 dev / schnell / krea | Flux Redux | `flux1-redux-dev.safetensors` in `models/style_models/` + `sigclip_vision_patch14_384.safetensors` in `models/clip_vision/` |
 | SD1.5 | IP-Adapter Plus | `ip-adapter-plus_sd15.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` in `models/clip_vision/` |
 | SDXL / Illustrious / Pony | IP-Adapter Plus | `ip-adapter-plus_sdxl_vit-h.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` |
-| Anima | Anima Reference Adapter v2 (character reference) or Art style (training-free, no download) | `anima_ref_adapter_v2_r64.safetensors` in `models/loras/` for character mode (downloaded from the panel or on the first run); Art style needs no extra file |
+| Anima | Anima Reference Adapter v2, SnapRef, or Role Ref KV (character/pose reference), or Art style (training-free, no download) | `anima_ref_adapter_v2_r64.safetensors`, `snapref_v3.safetensors` / `snapref_v3_fp8.safetensors`, or `anima-role-ref-kv-v3.1.safetensors` in `models/loras/`; Art style needs no extra file |
 | All other families | Not supported | -- |
 
 ### Using the panel
@@ -62,11 +62,15 @@ If a required model file is missing, the panel shows its expected path and a dow
 
 <a id="anima-character-reference"></a>
 
-### Anima character reference
+### Anima character, pose, and style references
 
-On Anima, Style Reference uses the Anima Reference Adapter v2. It keeps who is drawn in the reference (hair, eyes, outfit and much of the art style), so you need no character LoRA or name tags.
+On Anima, Style Reference offers four methods via **Reference method**: **Anima Reference Adapter**, **SnapRef**, **Role Ref KV**, and **Art style**. Managed ComfyUI installs the pinned third-party nodes automatically at launch and updates them when MooshieUI bumps a pinned commit. Anima TeaCache is switched off while any of these methods is active, and none can be combined with the Anima **Style Transfer** panel.
 
-1. Pick an Anima model and enable the **Style Reference** toggle. The panel shows **Anima Reference Adapter**.
+#### Anima Reference Adapter v2
+
+Keeps who is drawn in the reference (hair, eyes, outfit and much of the art style), so you need no character LoRA or name tags.
+
+1. Pick an Anima model and enable the **Style Reference** toggle. Select **Anima Reference Adapter**.
 2. Press **Download Anima Reference Adapter v2 (183 MB)**, or skip it and ComfyUI downloads it on the first run.
 3. Drop or browse to a picture of the character under **Character**.
 4. Write a prompt that describes only the scene: pose, place and framing. Leave out the character name and outfit tags.
@@ -80,7 +84,16 @@ Settings:
 - **Colour correction**: keeps colours in check at high CFG and reference guidance. APG is recommended.
 - **End**: the fraction of steps that use reference guidance. Around 0.6 is faster with nearly the same image.
 
-Anima TeaCache is switched off while the character reference is on, and it cannot be combined with the Anima **Style Transfer** panel. The node pack installs automatically when ComfyUI launches.
+#### SnapRef (v3)
+
+Select **SnapRef** to download pinned v3 weights (`snapref_v3.safetensors` or `snapref_v3_fp8.safetensors`) into `models/loras/`; older local v1 and v2 weights remain selectable. Add one to eight reference images, each with its own **Strength** (0 to 2, default 1), and adjust **Fidelity** (0 to 1, default 1).
+
+- **Mode**: **Character & Style**, **Character**, **Style** (art style only), or **Mix** (sets a **Slot role** of Character, Style, or Character & Style per image).
+- **Two characters**: available in Character & Style, Character, and Mix; treats one or two character references as distinct characters in one scene (Style slots in Mix do not count toward the limit).
+
+#### Role Ref KV
+
+Select **Role Ref KV** to combine character identity and an optional pose reference using KV caching (`Anima-Role-Ref-KV`). Download `anima-role-ref-kv-v3.1.safetensors` (265 MB) into `models/loras/`. Provide a **Character** image, a **Pose reference (optional)** image, or both (pose-only works with v3.0/v3.1). Adjust **Strength** (0 to 2, default 1.0).
 
 For manual setup, follow the [Style Reference model-file guide](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/STYLE_REFERENCE.md). The IP-Adapter image encoder is published as `models/image_encoder/model.safetensors` upstream; save it in `models/clip_vision/` with the expected `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` filename.
 
