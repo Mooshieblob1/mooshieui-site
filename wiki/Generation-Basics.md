@@ -18,11 +18,11 @@ With a NovelAI model selected, **Txt2Img**, **Img2Img**, **Outpaint** and **Inpa
 
 ## Page layout
 
-On desktop the Generate page is split into rounded cards: a left panel, a right panel, the preview and the bottom drawer.
+On desktop the Generate page is split into a left panel, a right panel, the preview and the bottom drawer, separated by draggable gaps.
 
 - **Mode bar**: the mode tabs, the **Canvas Editor** toggle and the **Layout** menu sit in a bar above the preview.
 - **Layout menu**: **Swap left/right panels**, **Everything on the left**, **Everything on the right** and **Reset layout** (default sides, section order and panel widths). A fresh install puts Model, Prompts and Dimensions on the left.
-- **Sections**: drag a section by its grip to reorder it, use its arrow to move it to the other side, or collapse it with the chevron. Help text for a control is in the tooltip next to its label.
+- **Sections**: drag a section by its grip to reorder it, use its arrow to move it to the other side, or collapse it with the chevron. Help text for a control moves into the instant tooltip next to its label.
 - **Resizing**: drag the gap between two cards to resize them. The small button in the middle of each gap hides or shows that side.
 - **Preview**: the preview takes the shape of the image or video it shows (or of the size you set, before there is one) and fills the free space.
 - **Bottom drawer**: the button at the right of the drawer's tab row collapses it to just the tab row. Click any tab to open it again. Image modes and Video each keep their own drawer height and collapsed state.
