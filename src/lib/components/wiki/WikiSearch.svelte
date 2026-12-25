@@ -88,6 +88,7 @@
 
 	$effect(() => {
 		if (wikiUi.searchOpen) {
+			wikiUi.menuOpen = false;
 			load();
 			queueMicrotask(() => input?.focus());
 		}

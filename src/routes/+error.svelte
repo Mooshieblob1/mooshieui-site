@@ -81,13 +81,13 @@
 				<div class="node out"><span class="port"></span>Your page</div>
 
 				<div class="gummy" bind:this={gummyEl}>
-					<img src="{base}/assets/logo.png" alt="" />
+					<img src="{base}/assets/logo.png" alt="" width="78" height="78" />
 				</div>
 			</div>
 
 			<div class="code404"><span>4</span><span class="zero">0</span><span>4</span></div>
-			<h1>This node isn't wired up</h1>
-			<p class="sub">The page you're after got disconnected, renamed, or never existed. Let's plug you back into something that works.</p>
+			<h1>Page not found</h1>
+			<p class="sub">This URL doesn't match a page on MooshieUI.</p>
 
 			<div class="actions">
 				<a class="btn btn-primary" href="{base}/">
@@ -121,7 +121,7 @@
 
 <footer class="site">
 	<div class="foot-inner">
-		<span class="meta">MooshieUI · a friendly front-end for ComfyUI</span>
+		<span class="meta">MooshieUI · ComfyUI and NovelAI interface</span>
 		<span class="status"><span class="dot"></span>Error 404, page not found</span>
 	</div>
 </footer>
@@ -359,7 +359,7 @@
 		width: 7px;
 		height: 7px;
 		border-radius: 9999px;
-		background: var(--success, #10b981);
+		background: var(--danger, #ef4444);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,6 @@
 <script>
 	import { base } from '$app/paths';
 	import Icon from '$lib/icons/Icon.svelte';
-	import RawMarkdown from '$lib/components/wiki/RawMarkdown.svelte';
 	import { wikiUi } from '$lib/wiki/ui.svelte.js';
 	import { copyText } from '$lib/wiki/clipboard.js';
 
@@ -50,12 +49,12 @@
 			<span>Search {data.stats.pages + data.stats.docs} pages</span>
 			<kbd>/</kbd>
 		</button>
-		<div class="chips">
-			<span class="chip"><Icon name="file" size={14} />{data.stats.pages} pages</span>
-			{#if data.stats.docs}<span class="chip"><Icon name="file-code" size={14} />{data.stats.docs} repo docs</span>{/if}
-			<span class="chip"><Icon name="clock" size={14} />{data.stats.minutes} min of reading</span>
-			<a class="chip" href={data.source.url} target="_blank" rel="noopener"><Icon name="github" size={14} />Updated {updated}</a>
-		</div>
+		<p class="meta-row">
+			<span>{data.stats.pages} pages</span>
+			{#if data.stats.docs}<span>· {data.stats.docs} repo docs</span>{/if}
+			<span>· {data.stats.minutes} min of reading</span>
+			<span>· <a href={data.source.url} target="_blank" rel="noopener">Updated {updated}</a></span>
+		</p>
 	</div>
 	<div class="hero-art" aria-hidden="true">
 		<div class="glow"></div>
@@ -115,7 +114,6 @@
 			<a class="btn btn-secondary btn-sm" href="{base}/llms-full.txt" target="_blank" rel="noopener">llms-full.txt</a>
 		</div>
 	</div>
-	<RawMarkdown src="{base}/llms-full.txt" filename="mooshieui-wiki.md" href="{base}/llms-full.txt" />
 </section>
 
 {#if data.notes}
@@ -196,24 +194,20 @@
 		font-family: var(--font-sans);
 		font-size: 12px;
 	}
-	.chips {
+	.meta-row {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
-		margin-top: 18px;
-	}
-	.chip {
-		display: inline-flex;
-		align-items: center;
 		gap: 6px;
-		padding: 5px 10px;
-		border: 1px solid var(--border-700);
-		border-radius: 999px;
-		background: var(--surface-950);
+		margin: 18px 0 0;
 		font-size: var(--text-xs);
 		color: var(--text-muted);
 	}
-	a.chip:hover {
+	.meta-row a {
+		color: var(--text-muted);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.meta-row a:hover {
 		color: var(--text);
 	}
 	.hero-art {
@@ -420,7 +414,6 @@
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: 16px;
-		margin-bottom: 18px;
 	}
 	.llm-head .bh {
 		margin-bottom: 6px;

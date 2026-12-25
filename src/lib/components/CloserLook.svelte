@@ -3,21 +3,6 @@
 	import { reveal } from '$lib/actions/reveal';
 	import Icon from '$lib/icons/Icon.svelte';
 
-	const steps = [
-		{
-			title: 'Describe or enhance',
-			body: 'Write positive and negative prompts manually, load saved Character sheets and Artist Styles, or iterate with the built-in Prompt Assistant.'
-		},
-		{
-			title: 'Pick your backend',
-			body: "Generate locally on any ComfyUI checkpoint and LoRA stack with Apply presets, or switch to your NovelAI V4 or V5 subscription in the same sidebar."
-		},
-		{
-			title: 'Generate, edit & finish',
-			body: 'Watch live previews, refine with tiled upscaling or Image Edit, compose Comic Pages, storyboard H3 video, or organize everything in Gallery boards.'
-		}
-	];
-
 	const screenshots = [
 		{
 			id: 'novelai',
@@ -113,26 +98,9 @@
 
 <section class="section" id="look" aria-labelledby="look-heading">
 	<div class="wrap">
-		<div class="look-heading" use:reveal>
-			<span class="eyebrow">From prompt to polished</span>
-			<h2 id="look-heading" class="section-title">
-				Three steps across<br /><span class="accent-serif">every</span> workflow
-			</h2>
-		</div>
-
-		<ol class="steps">
-			{#each steps as step, i}
-				<li use:reveal>
-					<span class="step-number" aria-hidden="true">0{i + 1}</span>
-					<h3>{step.title}</h3>
-					<p>{step.body}</p>
-				</li>
-			{/each}
-		</ol>
-
 		<div class="showcase" use:reveal>
 			<div class="showcase-head">
-				<span class="eyebrow">Inside the UI</span>
+				<h2 id="look-heading" class="section-title">Inside the <span class="accent-serif">UI</span></h2>
 				<div class="tabs" role="tablist" aria-label="MooshieUI workspace screenshots">
 					{#each screenshots as shot, i}
 						<button
@@ -182,51 +150,8 @@
 </section>
 
 <style>
-	.look-heading {
-		margin-bottom: 32px;
-	}
-	.steps {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-	.steps li {
-		border-top: 1px solid var(--border-700);
-		padding: 24px 24px 0 0;
-	}
-	.steps li + li {
-		padding-left: 24px;
-	}
-	.step-number {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 32px;
-		height: 32px;
-		border-radius: var(--radius-md);
-		color: var(--accent-foreground);
-		background: var(--accent-600);
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1;
-		margin-bottom: 16px;
-	}
-	h3 {
-		font-size: 1.125rem;
-		line-height: 1.4;
-		font-weight: 600;
-		margin: 0 0 12px;
-	}
-	.steps p {
-		font-size: 1rem;
-		line-height: 1.65;
-		color: var(--text-muted);
-		margin: 0;
-	}
 	.showcase {
-		margin-top: 64px;
+		margin-top: 0;
 	}
 	.showcase-head {
 		display: flex;
@@ -234,10 +159,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px 24px;
-		margin-bottom: 20px;
-	}
-	.showcase-head .eyebrow {
-		margin-bottom: 0;
+		margin-bottom: 24px;
 	}
 	.tabs {
 		display: flex;
@@ -281,16 +203,22 @@
 			),
 			var(--surface-900);
 		box-shadow: var(--shadow-panel);
-	}
-	.shot-frame.is-phone {
-		max-width: 340px;
-		margin-inline: auto;
+		aspect-ratio: 1500 / 940;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	.shot-frame img {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: contain;
 		border-radius: calc(var(--radius-xl) - 6px);
+	}
+	.shot-frame.is-phone img {
+		width: auto;
+		max-width: 100%;
+		height: 100%;
 	}
 	.shot-meta {
 		display: flex;
@@ -307,6 +235,11 @@
 		color: var(--text-muted);
 		max-width: 68ch;
 	}
+	@media (min-width: 801px) {
+		.shot-meta p {
+			min-height: 3.2em;
+		}
+	}
 	.shot-link {
 		display: inline-flex;
 		align-items: center;
@@ -320,17 +253,5 @@
 	}
 	.shot-link:hover {
 		color: var(--text-strong);
-	}
-	@media (max-width: 800px) {
-		.steps {
-			grid-template-columns: 1fr;
-			gap: 24px;
-		}
-		.steps li:nth-child(n) {
-			padding: 24px 0 0;
-		}
-		.showcase {
-			margin-top: 48px;
-		}
 	}
 </style>

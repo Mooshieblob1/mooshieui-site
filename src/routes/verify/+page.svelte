@@ -215,10 +215,10 @@
 		IPTC AI disclosure, hidden Stealth Alpha recipes, embedded generation metadata, and TrustMark
 		invisible watermarks.
 	</p>
-	<div class="privacy-pill">
-		<Icon name="lock" size={15} />
+	<p class="privacy-note">
+		<Icon name="lock" size={14} />
 		<span>Runs 100% in your browser. Files never leave your device.</span>
-	</div>
+	</p>
 </div>
 
 <section class="verify-section">
@@ -285,7 +285,7 @@
 				<div class="file-bar">
 					<div class="file-meta">
 						{#if previewUrl}
-							<img class="thumb" src={previewUrl} alt="Inspected media preview" />
+							<img class="thumb" src={previewUrl} alt="Inspected media preview" width="52" height="52" />
 						{/if}
 						<div>
 							<div class="file-name">{currentFile.name}</div>
@@ -330,19 +330,15 @@
 						<div class="layer-card" class:hit={report.iptc.isAiDisclosed || report.iptc.c2paPresent}>
 							<div class="layer-head">
 								<span class="layer-title">1. IPTC / XMP &amp; C2PA</span>
-								<span
-									class="pill"
-									class:pill-ok={report.iptc.isAiDisclosed || report.iptc.c2paPresent}
-									class:pill-muted={!report.iptc.isAiDisclosed && !report.iptc.c2paPresent}
-								>
-									{report.iptc.isAiDisclosed
-										? 'AI Disclosed'
-										: report.iptc.c2paPresent
-											? 'C2PA Found'
-											: report.iptc.xmpFound
-												? 'XMP (No AI tag)'
-												: 'Not found'}
-								</span>
+								{#if report.iptc.isAiDisclosed || report.iptc.c2paPresent}
+									<span class="pill pill-ok">
+										{report.iptc.isAiDisclosed ? 'AI Disclosed' : 'C2PA Found'}
+									</span>
+								{:else}
+									<span class="status-muted">
+										{report.iptc.xmpFound ? 'XMP (No AI tag)' : 'Not found'}
+									</span>
+								{/if}
 							</div>
 							<p class="layer-body">
 								{#if report.iptc.sourceTypeLabel}
@@ -366,15 +362,11 @@
 						>
 							<div class="layer-head">
 								<span class="layer-title">2. Container Metadata</span>
-								<span
-									class="pill"
-									class:pill-ok={report.parsed.carrier === 'chunks' || report.parsed.carrier === 'both'}
-									class:pill-muted={report.parsed.carrier !== 'chunks' && report.parsed.carrier !== 'both'}
-								>
-									{report.parsed.carrier === 'chunks' || report.parsed.carrier === 'both'
-										? 'Found'
-										: 'Absent'}
-								</span>
+								{#if report.parsed.carrier === 'chunks' || report.parsed.carrier === 'both'}
+									<span class="pill pill-ok">Found</span>
+								{:else}
+									<span class="status-muted">Absent</span>
+								{/if}
 							</div>
 							<p class="layer-body">
 								{#if report.parsed.carrier === 'chunks' || report.parsed.carrier === 'both'}
@@ -391,17 +383,13 @@
 						<div class="layer-card" class:hit={report.stealth.found}>
 							<div class="layer-head">
 								<span class="layer-title">3. Stealth Alpha</span>
-								<span
-									class="pill"
-									class:pill-ok={report.stealth.found}
-									class:pill-muted={!report.stealth.found}
-								>
-									{report.parsed.recoveredFromStealthOnly
-										? 'Recovered after strip'
-										: report.stealth.found
-											? 'Found'
-											: 'Not found'}
-								</span>
+								{#if report.stealth.found}
+									<span class="pill pill-ok">
+										{report.parsed.recoveredFromStealthOnly ? 'Recovered after strip' : 'Found'}
+									</span>
+								{:else}
+									<span class="status-muted">Not found</span>
+								{/if}
 							</div>
 							<p class="layer-body">
 								{#if report.parsed.recoveredFromStealthOnly}
@@ -422,21 +410,18 @@
 						>
 							<div class="layer-head">
 								<span class="layer-title">4. TrustMark Watermark</span>
-								{#if trustmarkResult}
+								{#if trustmarkResult?.status === 'mooshieui' || trustmarkResult?.status === 'third_party'}
 									<span
 										class="pill"
 										class:pill-ok={trustmarkResult.status === 'mooshieui'}
 										class:pill-warn={trustmarkResult.status === 'third_party'}
-										class:pill-muted={trustmarkResult.status === 'none'}
 									>
-										{trustmarkResult.status === 'mooshieui'
-											? 'MooshieUI Mark'
-											: trustmarkResult.status === 'third_party'
-												? 'Third-party Mark'
-												: 'Not found'}
+										{trustmarkResult.status === 'mooshieui' ? 'MooshieUI Mark' : 'Third-party Mark'}
 									</span>
+								{:else if trustmarkResult}
+									<span class="status-muted">Not found</span>
 								{:else}
-									<span class="pill pill-muted">
+									<span class="status-muted">
 										{trustmarkScanning ? 'Scanning' : 'On demand'}
 									</span>
 								{/if}
@@ -630,15 +615,11 @@
 		padding: 1px 6px;
 		color: var(--accent-300);
 	}
-	.privacy-pill {
-		margin-top: 18px;
+	.privacy-note {
+		margin: 14px 0 0;
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
-		padding: 6px 12px;
-		border-radius: var(--radius-md);
-		background: color-mix(in srgb, var(--success) 10%, var(--surface-900));
-		border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+		gap: 7px;
 		color: var(--success-text);
 		font-size: var(--text-sm);
 		font-weight: var(--weight-medium);
@@ -725,6 +706,7 @@
 		display: flex;
 		gap: 6px;
 		margin-top: 2px;
+		font-variant-numeric: tabular-nums;
 	}
 	.file-actions {
 		display: flex;
@@ -826,15 +808,17 @@
 		background: color-mix(in srgb, var(--warning) 16%, transparent);
 		color: var(--warning-text);
 	}
-	.pill-muted {
-		background: var(--surface-800);
+	.status-muted {
+		font-size: var(--text-xs);
 		color: var(--text-muted);
+		white-space: nowrap;
 	}
 	.layer-body {
 		margin: 0;
 		font-size: var(--text-sm);
 		color: var(--text-muted);
 		line-height: var(--leading-snug);
+		font-variant-numeric: tabular-nums;
 	}
 	.layer-body code {
 		font-family: var(--font-mono);
