@@ -44,15 +44,9 @@
 	</span>
 	<h1>Build the desktop app from source</h1>
 	<p class="lede">
-		MooshieUI builds with one toolchain on every platform. The same five steps work on Windows,
-		Linux, and macOS. For ready-to-run installers and current platform availability,
+		MooshieUI builds with one toolchain on Windows, Linux, and macOS. For ready-to-run installers,
 		<a href="{base}/#download">see the downloads</a>.
 	</p>
-	<div class="platforms">
-		<span class="pchip">Windows</span>
-		<span class="pchip">Linux</span>
-		<span class="pchip">macOS</span>
-	</div>
 </div>
 
 <section class="steps">
@@ -67,13 +61,13 @@
 				</p>
 				<div class="prereq">
 					{#each prereqs as p}
-						<div class="pcard">
+						<a class="pcard" href={p.link} target="_blank" rel="noopener">
 							<h4>{p.name}</h4>
 							<p>
 								{p.body}
-								<a href={p.link} target="_blank" rel="noopener">{p.linkText}</a>
+								<span class="pcard-link">{p.linkText}</span>
 							</p>
-						</div>
+						</a>
 					{/each}
 				</div>
 			</div>
@@ -83,7 +77,6 @@
 			<div class="num">2</div>
 			<div>
 				<h3>Clone the repository</h3>
-				<p>Grab the source and move into the project directory.</p>
 				<CodeBlock
 					lines={[
 						{ text: 'git clone https://github.com/Mooshieblob1/MooshieUI.git' },
@@ -98,7 +91,7 @@
 			<div>
 				<h3>Install dependencies</h3>
 				<p>
-					Pull the frontend packages. Rust crates are fetched automatically on the first Tauri build.
+					Install frontend packages (Cargo fetches Rust crates automatically on build).
 				</p>
 				<CodeBlock lines={[{ text: 'npm install' }]} />
 			</div>
@@ -121,7 +114,7 @@
 			<div class="num">5</div>
 			<div>
 				<h3>Build for production</h3>
-				<p>Produce an optimized desktop build for your current platform.</p>
+				<p>Build the desktop binary for this platform.</p>
 				<CodeBlock lines={[{ text: 'npm run tauri build' }]} />
 				<div class="callout" style="margin-top:18px">
 					<Icon name="info" size={18} />
@@ -167,24 +160,6 @@
 		color: var(--text-muted);
 		text-wrap: pretty;
 	}
-	.platforms {
-		margin-top: 22px;
-		display: flex;
-		gap: 8px;
-		flex-wrap: wrap;
-	}
-	.pchip {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		height: 28px;
-		padding: 0 11px;
-		border-radius: var(--radius-sm);
-		background: var(--surface-800);
-		border: 1px solid var(--border-700);
-		font-size: var(--text-sm);
-		color: var(--text-muted);
-	}
 
 	.callout {
 		margin: 8px 0 0;
@@ -227,10 +202,16 @@
 		}
 	}
 	.pcard {
+		display: block;
 		background: var(--surface-900);
 		border: 1px solid var(--border-700);
 		border-radius: var(--radius-lg);
 		padding: 16px;
+		text-decoration: none;
+		transition: border-color var(--dur-fast);
+	}
+	.pcard:hover {
+		border-color: color-mix(in srgb, var(--accent-500) 45%, var(--border-700));
 	}
 	.pcard h4 {
 		margin: 0 0 5px;
@@ -244,10 +225,10 @@
 		color: var(--text-muted);
 		line-height: var(--leading-snug);
 	}
-	.pcard a {
+	.pcard-link {
 		color: var(--accent-400);
 	}
-	.pcard a:hover {
+	.pcard:hover .pcard-link {
 		text-decoration: underline;
 	}
 

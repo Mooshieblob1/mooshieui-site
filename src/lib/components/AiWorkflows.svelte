@@ -48,7 +48,7 @@
 
 		<div class="ai-grid">
 			{#each workflows as item}
-				<article class="ai-card" use:reveal>
+				<a class="ai-card" href={item.href} use:reveal>
 					<div class="ai-card-head">
 						<span class="ai-tag"><Icon name={item.icon} size={15} />{item.tag}</span>
 						<h3>{item.title}</h3>
@@ -64,10 +64,10 @@
 							alt={item.alt}
 						/>
 					</div>
-					<a class="ai-link" href={item.href}>
+					<span class="ai-link">
 						{item.linkLabel}<Icon name="arrow-right" size={15} />
-					</a>
-				</article>
+					</span>
+				</a>
 			{/each}
 		</div>
 	</div>
@@ -98,6 +98,15 @@
 		border: 1px solid var(--border-700);
 		border-radius: var(--radius-xl);
 		box-shadow: var(--shadow-panel);
+		color: inherit;
+		text-decoration: none;
+		transition: border-color var(--dur-fast);
+	}
+	.ai-card:hover {
+		border-color: color-mix(in srgb, var(--accent-500) 45%, var(--border-700));
+	}
+	.ai-card:hover .ai-link {
+		color: var(--text-strong);
 	}
 	.ai-card-head {
 		display: flex;
@@ -107,15 +116,11 @@
 	.ai-tag {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
+		gap: 7px;
 		align-self: flex-start;
-		padding: 6px 12px;
-		border-radius: 999px;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		color: var(--accent-400);
-		background: color-mix(in srgb, var(--accent-500) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--accent-500) 30%, transparent);
 	}
 	h3 {
 		font-size: 1.25rem;

@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="section-heading" use:reveal>
 			<div><span class="eyebrow">Get MooshieUI</span>
-			<h2 id="download-heading">Get started in <span class="accent-serif">minutes</span></h2></div>
+			<h2 id="download-heading">Download <span class="accent-serif">MooshieUI</span></h2></div>
 			<p>
 				Free and open source. Download the installer and run it. The setup wizard installs ComfyUI,
 				Python, and PyTorch automatically on first launch.
@@ -63,8 +63,8 @@
 					</div>
 				</div>
 				<p class="dl-note">
-					One-click installer. The setup wizard installs ComfyUI, Python 3.11, and PyTorch on
-					first launch. No manual configuration needed.
+					Run the installer. The setup wizard configures ComfyUI, Python 3.11, and PyTorch for your
+					GPU on first launch.
 				</p>
 				<a class="btn btn-primary" href={winUrl}>
 					<Icon name="download" />

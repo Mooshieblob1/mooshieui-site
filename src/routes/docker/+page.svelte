@@ -47,11 +47,6 @@
 		Run the built-in web server in a container and reach the same interface from any device on your
 		network: desktop, laptop, or phone.
 	</p>
-	<div class="platforms">
-		<span class="pchip">Web server</span>
-		<span class="pchip">Docker</span>
-		<span class="pchip">LAN / mobile</span>
-	</div>
 </div>
 
 <section class="steps">
@@ -66,13 +61,13 @@
 				</p>
 				<div class="prereq">
 					{#each prereqs as p}
-						<div class="pcard">
+						<a class="pcard" href={p.link} target="_blank" rel="noopener">
 							<h4>{p.name}</h4>
 							<p>
 								{p.body}
-								<a href={p.link} target="_blank" rel="noopener">{p.linkText}</a>
+								<span class="pcard-link">{p.linkText}</span>
 							</p>
-						</div>
+						</a>
 					{/each}
 				</div>
 			</div>
@@ -82,7 +77,7 @@
 			<div class="num">2</div>
 			<div>
 				<h3>Clone the repository</h3>
-				<p>The compose file lives in the repo. Grab the source and move into it.</p>
+				<p>Clone the repo to get the compose file:</p>
 				<CodeBlock
 					lines={[
 						{ text: 'git clone https://github.com/Mooshieblob1/MooshieUI.git' },
@@ -193,24 +188,6 @@
 		color: var(--text-muted);
 		text-wrap: pretty;
 	}
-	.platforms {
-		margin-top: 22px;
-		display: flex;
-		gap: 8px;
-		flex-wrap: wrap;
-	}
-	.pchip {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		height: 28px;
-		padding: 0 11px;
-		border-radius: var(--radius-sm);
-		background: var(--surface-800);
-		border: 1px solid var(--border-700);
-		font-size: var(--text-sm);
-		color: var(--text-muted);
-	}
 
 	.callout {
 		margin: 8px 0 0;
@@ -253,10 +230,16 @@
 		}
 	}
 	.pcard {
+		display: block;
 		background: var(--surface-900);
 		border: 1px solid var(--border-700);
 		border-radius: var(--radius-lg);
 		padding: 16px;
+		text-decoration: none;
+		transition: border-color var(--dur-fast);
+	}
+	.pcard:hover {
+		border-color: color-mix(in srgb, var(--accent-500) 45%, var(--border-700));
 	}
 	.pcard h4 {
 		margin: 0 0 5px;
@@ -270,10 +253,10 @@
 		color: var(--text-muted);
 		line-height: var(--leading-snug);
 	}
-	.pcard a {
+	.pcard-link {
 		color: var(--accent-400);
 	}
-	.pcard a:hover {
+	.pcard:hover .pcard-link {
 		text-decoration: underline;
 	}
 

@@ -5,7 +5,7 @@
 
 <footer class="site">
 	<div class="wrap-narrow foot-inner">
-		<span class="meta">MooshieUI · a friendly front-end for ComfyUI</span>
+		<span class="meta">MooshieUI · ComfyUI and NovelAI interface</span>
 		<div class="foot-links">
 			<a href="{base}/">Home</a>
 			<a href="{base}/verify">Verify image</a>

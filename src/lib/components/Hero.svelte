@@ -2,14 +2,13 @@
  import Icon from '$lib/icons/Icon.svelte';
  import { Button } from '$lib/components/ui/button';
  import { base } from '$app/paths';
- import { reveal } from '$lib/actions/reveal';
 </script>
 
 <section class="hero" aria-labelledby="hero-heading">
  <div class="wrap">
   <div class="hero-shell">
-   <div class="hero-heading" use:reveal>
-    <h1 id="hero-heading">ComfyUI and NovelAI.<span>One focused interface.</span></h1>
+   <div class="hero-heading">
+    <h1 id="hero-heading">ComfyUI and NovelAI.<span>One interface.</span></h1>
     <div class="hero-intro">
      <p>Generate images, video, music, comics, and 3D locally with ComfyUI or through NovelAI, with a built-in LLM prompt assistant and MCP server for external AI.</p>
      <div class="hero-actions">
@@ -18,7 +17,7 @@
      </div>
     </div>
    </div>
-   <div class="screenshot" use:reveal>
+   <div class="screenshot">
     <img src="{base}/assets/app-screenshot.avif" width="1718" height="1376" fetchpriority="high"
      alt="MooshieUI generation workspace showing prompt controls, character sheets, backend settings, and generated artwork." />
    </div>
